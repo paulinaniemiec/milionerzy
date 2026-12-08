@@ -725,3 +725,123 @@ export const parallelogramQuestions5 = [
  q('rw5-16c','Przekątna rombu tworzy z jego bokiem kąt <b>35°</b>. Jakie miary mają kąty tego rombu?',['35° i 145°','35° i 55°','70° i 110°','55° i 125°'],2,'Przekątna rombu jest jego osią symetrii, więc dzieli kąt na dwie równe części. Kąt rombu: 2 · 35° = 70°, a drugi 180° − 70° = 110°: <b>70° i 110°</b>.'),
  q('rw5-16d','Dwa kąty równoległoboku mają razem <b>100°</b>. Jakie miary mają kąty tego równoległoboku?',['100° i 80°','40° i 140°','20° i 160°','50° i 130°'],3,'Kąty przy jednym boku mają razem 180°, więc te dwa kąty muszą być <b>przeciwległe</b>, czyli równe: 100° : 2 = 50°. Pozostałe: 180° − 50° = 130°. Kąty: <b>50° i 130°</b>.'),
 ];
+
+// Klasa 5, dział „Figury geometryczne”: powtórzenie całego działu — zadania na wzór „Powtórzenia przed klasówką”
+// (bez rysowania i mierzenia): proste, rodzaje kątów, kąty wielokąta, obwody, kąty z rysunku, trójkąt równoramienny,
+// romb i jego przekątne, trapezy, czworokąt z przekątnych, sześciokąt foremny, przekątne wielokątów i azymut. Od łatwych do trudnych.
+const ANG4 = ['ostry', 'prosty', 'rozwarty', 'wklęsły'];
+const kindPf = (id, deg, correct, explain) => q(id, `Kąt ma <b>${deg}°</b>. Jakiego rodzaju jest ten kąt?`, ANG4, correct, explain);
+// Cztery proste: n ∥ p, l ⊥ n i l ⊥ p, m przecina wszystkie pod kątem innym niż prosty.
+const lines4 = fig(line('n', 20, 40, 2, 1, 'n', 0.03) + line('p', 20, 120, 2, 1, 'p', 0.04) + line('l', 250, 10, -1, 2, 'l', 0.1) + line('m', 20, 200, 4, -1, 'm', 0.03),
+ 'Cztery proste: l, m, n i p');
+const polyPf = (points, desc) => fig(`<polygon data-poly="pf" points="${points.map((p) => p.join(',')).join(' ')}" fill="#263051" stroke="#f3f5ff" stroke-width="2.5"/>`, desc);
+const POLY_PF = {
+ a: polyPf([[70, 205], [330, 205], [330, 105], [200, 25], [70, 105]], 'Pięciokąt w kształcie domku'),
+ b: polyPf([[30, 190], [150, 205], [370, 150], [220, 45], [170, 80], [110, 20]], 'Sześciokąt z jednym wcięciem'),
+ c: polyPf([[60, 205], [300, 205], [300, 110], [200, 30], [60, 30]], 'Pięciokąt ze ściętym rogiem'),
+ d: polyPf([[60, 205], [340, 205], [340, 120], [180, 120], [180, 30], [60, 30]], 'Sześciokąt w kształcie litery L'),
+};
+// Kąty z rysunku: kąt przyległy, kąt pełny, trzeci kąt trójkąta, kąt wierzchołkowy.
+const VA = [200, 160], VB = [200, 118];
+const adjPf = fig(arm(VA, 0, 175) + arm(VA, 180, 175) + arm(VA, 52, 140) + arc('52°', VA, 0, 52, '52°', 40) + arc('α', VA, 52, 128, 'α', 28), 'Prosta i półprosta o początku na prostej; kąt 52° i kąt α');
+const fullPf = fig(arm(VB, 20, 120) + arm(VB, 90, 105) + arc('290°', VB, 90, 290, '290°', 30) + arc('β', VB, 20, 70, 'β', 44), 'Dwie półproste o wspólnym początku; kąt wklęsły 290° i kąt β');
+const triPf = triangle({A: 48, B: 67, arcs: [['A', 'B', 'C', '48°', '48°'], ['B', 'C', 'A', '67°', '67°'], ['C', 'A', 'B', 'γ', 'γ']], desc: 'Trójkąt z kątami 48°, 67° i γ'});
+const vertPf = fig(arm(VB, 25, 160) + arm(VB, 205, 160) + arm(VB, 88, 110) + arm(VB, 268, 110) + arc('63°', VB, 25, 63, '63°', 34) + arc('δ', VB, 205, 63, 'δ', 34), 'Dwie proste przecinające się; kąt 63° i kąt δ');
+// Sześciokąt foremny podzielony odcinkami ze środka na sześć trójkątów.
+const HEX6 = Array.from({length: 6}, (_, k) => at(VB, k * 60, 98));
+const hexPf = fig(`<polygon data-hex="6" points="${HEX6.map((p) => p.join(',')).join(' ')}" fill="#263051" stroke="#f3f5ff" stroke-width="2.5"/>` + HEX6.map((p) => `<path d="M${VB[0]} ${VB[1]}L${p[0]} ${p[1]}" stroke="#f3f5ff" stroke-width="2"/>`).join('') + `<circle cx="${VB[0]}" cy="${VB[1]}" r="4" fill="#f6c85c"/>`,
+ 'Sześciokąt foremny; jego wierzchołki połączono ze środkiem');
+const SHAPE_P = ['równoległobok, który nie jest ani rombem, ani prostokątem', 'romb, który nie jest kwadratem', 'prostokąt, który nie jest kwadratem', 'kwadrat'];
+const CROSS = (how, a, b) => `Dwie proste ${how} w punkcie P. Na jednej z nich po obu stronach punktu P zaznaczono punkty A i C, tak że <b>PA = PC = ${a} cm</b>. Na drugiej — punkty B i D, tak że <b>PB = PD = ${b} cm</b>. Połączono kolejno punkty A, B, C i D. Jaki czworokąt powstał?`;
+const RHOMB = 'Romb ma przekątne długości <b>2 cm</b> i <b>6 cm</b>.';
+const TRI4 = ['równoramienne i ostrokątne', 'równoramienne i rozwartokątne', 'różnoboczne i prostokątne', 'równoramienne i prostokątne'];
+const AZ = 'Azymut to kąt między kierunkiem <b>północnym</b> a kierunkiem, w którym idziemy. Mierzymy go zgodnie z ruchem wskazówek zegara.';
+const DIAGS = 'Z wierzchołka wielokąta nie prowadzimy przekątnej do niego samego ani do dwóch sąsiednich wierzchołków.';
+
+export const reviewQuestions5 = [
+ // Pojęcia
+ q('pf5-1a','Proste, które przecinają się pod <b>kątem prostym</b>, to proste:',['prostopadłe','równoległe','pokrywające się','ukośne'],0,'Proste przecinające się pod kątem prostym są <b>prostopadłe</b>. Zapisujemy to znakiem ⊥, np. <i>k</i> ⊥ <i>l</i>.'),
+ q('pf5-1b','Co oznacza zapis <i>a</i> ∥ <i>b</i>?',['proste a i b są prostopadłe','proste a i b są równoległe','odcinki a i b mają równą długość','proste a i b przecinają się'],1,'Znak ∥ oznacza, że proste są <b>równoległe</b> — nie mają punktów wspólnych. Prostopadłość zapisujemy znakiem ⊥.'),
+ q('pf5-1c','Ile stopni ma kąt <b>półpełny</b>?',['90°','360°','180°','100°'],2,'Ramiona kąta półpełnego tworzą prostą. Taki kąt ma <b>180°</b> — połowę kąta pełnego (360°).'),
+ q('pf5-1d','Ile końców ma <b>półprosta</b>?',['0','2','nieskończenie wiele','1'],3,'Półprosta ma <b>jeden</b> koniec — swój początek. Odcinek ma dwa końce, a prosta nie ma żadnego.'),
+ // Rodzaj kąta po mierze
+ kindPf('pf5-2a',72,0,'72° to mniej niż 90°, więc kąt jest <b>ostry</b>.'),
+ kindPf('pf5-2b',90,1,'Kąt o mierze dokładnie 90° to kąt <b>prosty</b>.'),
+ kindPf('pf5-2c',135,2,'135° to więcej niż 90°, ale mniej niż 180°, więc kąt jest <b>rozwarty</b>.'),
+ kindPf('pf5-2d',250,3,'250° to więcej niż 180°, ale mniej niż 360°, więc kąt jest <b>wklęsły</b>.'),
+ // Proste na rysunku
+ q('pf5-3a',`${lines4}Która prosta jest <b>równoległa</b> do prostej ${I('n')}?`,[I('l'),I('p'),I('m'),'żadna'],1,`Proste ${I('n')} i <b>${I('p')}</b> biegną w tym samym kierunku i nigdy się nie przetną: ${I('n')} ∥ ${I('p')}.`),
+ q('pf5-3b',`${lines4}Która prosta jest <b>prostopadła</b> do prostej ${I('p')}?`,[I('l'),I('m'),I('n'),'żadna'],0,`Prosta <b>${I('l')}</b> przecina ${I('p')} pod kątem prostym: ${I('l')} ⊥ ${I('p')}. Prosta ${I('n')} jest do ${I('p')} równoległa, a ${I('m')} przecina ją ukośnie.`),
+ q('pf5-3c',`${lines4}Ile par prostych <b>prostopadłych</b> jest na rysunku?`,['1','3','2','4'],2,`Prosta ${I('l')} jest prostopadła do ${I('n')} i do ${I('p')} — to <b>2</b> pary. Prosta ${I('m')} przecina pozostałe ukośnie.`),
+ q('pf5-3d',`${lines4}Ile par prostych przecina się, ale <b>nie</b> pod kątem prostym?`,['2','1','4','3'],3,`Prosta ${I('m')} przecina ukośnie każdą z prostych ${I('l')}, ${I('n')} i ${I('p')} — to <b>3</b> pary. Para ${I('n')}, ${I('p')} się nie przecina, a ${I('l')} przecina ${I('n')} i ${I('p')} pod kątem prostym.`),
+ // Kąty wielokąta
+ q('pf5-4a',`${POLY_PF.a}Ile kątów <b>rozwartych</b> ma ten wielokąt?`,['3','2','1','5'],0,'Dwa kąty przy dolnym boku są proste. Pozostałe <b>3</b> kąty (dwa przy „dachu” i ten na szczycie) są większe od prostego, ale mniejsze od półpełnego — są rozwarte.'),
+ q('pf5-4b',`${POLY_PF.b}Ile kątów <b>ostrych</b> ma ten wielokąt?`,['2','3','4','1'],1,'Ostre są kąty w trzech „szpicach”: przy lewym dolnym, prawym i lewym górnym wierzchołku — razem <b>3</b>. Kąt przy dolnym wierzchołku i kąt w górze po prawej są rozwarte, a kąt we wcięciu jest wklęsły.'),
+ q('pf5-4c',`${POLY_PF.c}Ile kątów <b>prostych</b> ma ten wielokąt?`,['2','4','3','5'],2,'Proste są kąty w lewym górnym, lewym dolnym i prawym dolnym rogu — razem <b>3</b>. Dwa kąty przy ściętym rogu są rozwarte.'),
+ q('pf5-4d',`${POLY_PF.d}Ile kątów <b>prostych</b> ma ten wielokąt?`,['6','4','3','5'],3,'Wielokąt ma 6 kątów. Kąt we wcięciu (w środku litery L) ma 270° — jest <b>wklęsły</b>, a nie prosty. Prostych jest <b>5</b>.'),
+ // Równoległobok: równe boki, kąty, boki równoległe
+ q('pf5-5a','Który bok równoległoboku ABCD ma tę samą długość co bok <b>AB</b>?',['CD','BC','AD','AC'],0,'W równoległoboku przeciwległe boki są równe: <b>AB = CD</b> oraz AD = BC. Odcinek AC to przekątna.'),
+ q('pf5-5b','Który kąt równoległoboku ABCD jest równy kątowi <b>∢ABC</b>?',['∢BCD','∢CDA','∢DAB','∢ACB'],1,'W równoległoboku przeciwległe kąty są równe. Naprzeciwko kąta przy wierzchołku B leży kąt przy wierzchołku D: <b>∢ABC = ∢CDA</b>.'),
+ q('pf5-5c','Który bok równoległoboku ABCD jest <b>równoległy</b> do boku AD?',['AB','CD','BC','BD'],2,'W równoległoboku przeciwległe boki są równoległe: <b>AD ∥ BC</b> oraz AB ∥ CD.'),
+ q('pf5-5d','W równoległoboku ABCD kąt DAB ma <b>70°</b>. Ile stopni ma kąt ABC?',['70°','20°','140°','110°'],3,'Kąty przy tym samym boku równoległoboku mają razem 180°: ∢ABC = 180° − 70° = <b>110°</b>.'),
+ // Kąty z rysunku
+ q('pf5-6a',`${adjPf}Ile stopni ma kąt α?`,['128°','38°','52°','138°'],0,'Kąty 52° i α są przyległe — razem tworzą kąt półpełny: α = 180° − 52° = <b>128°</b>.'),
+ q('pf5-6b',`${fullPf}Ile stopni ma kąt β?`,['110°','70°','290°','20°'],1,'Kąt 290° i kąt β tworzą razem kąt pełny: β = 360° − 290° = <b>70°</b>.'),
+ q('pf5-6c',`${triPf}Ile stopni ma kąt γ?`,['75°','85°','65°','115°'],2,'Suma kątów trójkąta to 180°: γ = 180° − 48° − 67° = <b>65°</b>.'),
+ q('pf5-6d',`${vertPf}Ile stopni ma kąt δ?`,['117°','27°','127°','63°'],3,'Kąty 63° i δ są wierzchołkowe (leżą naprzeciwko siebie), więc są równe: δ = <b>63°</b>.'),
+ // Obwód z rysunku
+ q('pf5-7a',`${quad({P: {A: [0, 0], B: [10, 0], C: [13, 4], D: [0, 4]}, arcs: [['A', 'B', 'D', 'prosty'], ['D', 'A', 'C', 'prosty']], sides: [['A', 'B', '10 cm'], ['B', 'C', '5 cm'], ['C', 'D', '13 cm'], ['D', 'A', '4 cm']], desc: 'Czworokąt o bokach 10 cm, 5 cm, 13 cm i 4 cm'})}Oblicz obwód tego czworokąta.`,['32 cm','28 cm','23 cm','36 cm'],0,'Obwód to suma długości wszystkich boków: 10 + 5 + 13 + 4 = <b>32 cm</b>.'),
+ q('pf5-7b',`${quad({P: {A: [0, 0], B: [16, 0], C: [13, 4], D: [3, 4]}, sides: [['A', 'B', '16 cm'], ['B', 'C', '5 cm'], ['C', 'D', '10 cm'], ['D', 'A', '5 cm']], desc: 'Trapez o bokach 16 cm, 5 cm, 10 cm i 5 cm'})}Oblicz obwód tego czworokąta.`,['31 cm','36 cm','26 cm','41 cm'],1,'Dodajemy wszystkie boki: 16 + 5 + 10 + 5 = <b>36 cm</b>.'),
+ q('pf5-7c',`${quad({P: para(9, 60, 5), sides: [['A', 'B', '9 cm'], ['D', 'A', '5 cm']], desc: 'Równoległobok ABCD; AB = 9 cm, AD = 5 cm'})}Czworokąt ABCD jest równoległobokiem. Oblicz jego obwód.`,['14 cm','45 cm','28 cm','23 cm'],2,'Przeciwległe boki równoległoboku są równe: CD = 9 cm, BC = 5 cm. Obwód: 9 + 5 + 9 + 5 = <b>28 cm</b>.'),
+ q('pf5-7d',`${quad({P: {A: [-5, 0], B: [0, -12], C: [16, 0], D: [0, 12]}, rot: 90, sides: [['A', 'B', '13 cm'], ['B', 'C', '20 cm'], ['C', 'D', '20 cm'], ['D', 'A', '13 cm']], desc: 'Czworokąt o bokach 13 cm, 20 cm, 20 cm i 13 cm'})}Oblicz obwód tego czworokąta.`,['33 cm','53 cm','46 cm','66 cm'],3,'Dodajemy wszystkie boki: 13 + 20 + 20 + 13 = <b>66 cm</b>.'),
+ // Bok i obwód
+ q('pf5-8a','Kwadrat i romb, który nie jest kwadratem, mają taki sam obwód: <b>24 cm</b>. Ile ma bok rombu?',['6 cm','4 cm','12 cm','8 cm'],0,'Romb, tak jak kwadrat, ma cztery równe boki. Bok rombu: 24 : 4 = <b>6 cm</b>.'),
+ q('pf5-8b','Prostokąt ma boki <b>7 cm</b> i <b>4 cm</b>. Równoległobok ma taki sam obwód, a jeden z jego boków ma <b>5 cm</b>. Ile ma sąsiedni bok równoległoboku?',['5 cm','6 cm','11 cm','17 cm'],1,'Obwód prostokąta: 2 · (7 + 4) = 22 cm. Dwa sąsiednie boki równoległoboku mają razem 22 : 2 = 11 cm, więc drugi bok ma 11 − 5 = <b>6 cm</b>.'),
+ q('pf5-8c','Romb ma bok długości <b>35 mm</b>. Jaki ma obwód?',['70 mm','14 mm','14 cm','140 cm'],2,'Obwód: 4 · 35 mm = 140 mm = <b>14 cm</b>.'),
+ q('pf5-8d','Równoległobok ma obwód <b>30 cm</b>, a jeden z jego boków ma <b>9 cm</b>. Ile mają pozostałe boki?',['21 cm, 9 cm i 21 cm','9 cm, 12 cm i 12 cm','6 cm, 6 cm i 6 cm','9 cm, 6 cm i 6 cm'],3,'Przeciwległy bok też ma 9 cm. Na dwa pozostałe boki zostaje 30 − 9 − 9 = 12 cm, czyli po 6 cm. Boki: <b>9 cm, 6 cm i 6 cm</b>.'),
+ // Trójkąt równoramienny
+ q('pf5-9a','Kąt między ramionami trójkąta równoramiennego ma <b>100°</b>. Ile mają pozostałe dwa kąty?',['40° i 40°','80° i 80°','100° i 80°','50° i 30°'],0,'Kąty przy podstawie są równe i mają razem 180° − 100° = 80°, czyli <b>po 40°</b>.'),
+ q('pf5-9b','Jeden z kątów trójkąta równoramiennego jest <b>prosty</b>. Ile mają pozostałe dwa kąty?',['60° i 30°','45° i 45°','90° i 45°','50° i 40°'],1,'Dwóch kątów prostych w trójkącie być nie może, więc kąt prosty leży między ramionami. Kąty przy podstawie mają razem 90° — <b>po 45°</b>.'),
+ q('pf5-9c','Kąt <b>przy podstawie</b> trójkąta równoramiennego ma <b>35°</b>. Ile mają pozostałe dwa kąty?',['35° i 145°','55° i 55°','35° i 110°','35° i 55°'],2,'Drugi kąt przy podstawie też ma 35°. Kąt między ramionami: 180° − 35° − 35° = 110°. Pozostałe kąty: <b>35° i 110°</b>.'),
+ q('pf5-9d','Jeden z kątów trójkąta równoramiennego ma <b>70°</b>. Jakie mogą być pozostałe dwa kąty? Rozważ dwa przypadki.',['tylko 55° i 55°','tylko 70° i 40°','70° i 70° albo 55° i 55°','70° i 40° albo 55° i 55°'],3,'Jeśli 70° to kąt przy podstawie, drugi też ma 70°, a trzeci 180° − 140° = 40°. Jeśli 70° to kąt między ramionami, kąty przy podstawie mają (180° − 70°) : 2 = 55°. Odpowiedź: <b>70° i 40° albo 55° i 55°</b>.'),
+ // Romb i jego przekątne
+ q('pf5-10a',`${RHOMB} <b>Krótsza</b> przekątna dzieli go na dwa trójkąty. Jakie to trójkąty?`,TRI4,0,'Każdy trójkąt ma dwa boki będące bokami rombu, więc jest równoramienny. Kąt rombu naprzeciw krótszej przekątnej jest mały, a pozostałe dwa kąty trójkąta też są ostre — trójkąty są <b>równoramienne i ostrokątne</b>.'),
+ q('pf5-10b',`${RHOMB} <b>Dłuższa</b> przekątna dzieli go na dwa trójkąty. Jakie to trójkąty?`,TRI4,1,'Dwa boki każdego trójkąta to boki rombu, więc trójkąt jest równoramienny. Naprzeciw dłuższej przekątnej leży kąt rozwarty rombu — trójkąty są <b>równoramienne i rozwartokątne</b>.'),
+ q('pf5-10c',`${RHOMB} <b>Obie</b> przekątne dzielą go na cztery trójkąty. Jakie to trójkąty?`,TRI4,2,'Przekątne rombu są prostopadłe, więc każdy trójkąt ma kąt prosty. Jego krótsze boki to połówki przekątnych: 1 cm i 3 cm — są różne, a bok rombu jest od nich dłuższy. Trójkąty są <b>różnoboczne i prostokątne</b>.'),
+ q('pf5-10d','Przekątna <b>kwadratu</b> dzieli go na dwa trójkąty. Jakie to trójkąty?',TRI4,3,'Każdy trójkąt ma dwa boki kwadratu (równe) i kąt prosty między nimi. To trójkąty <b>równoramienne i prostokątne</b>.'),
+ // Kąty trapezu z rysunku
+ q('pf5-11a',`${quad({P: trap(10, 90, 50, 4), arcs: [['A', 'B', 'D', 'prosty'], ['D', 'A', 'C', 'prosty'], ['B', 'C', 'A', '50°', '50°'], ['C', 'B', 'D', 'α']], desc: 'Trapez prostokątny ABCD; kąt B ma 50°, kąt C oznaczony α'})}Czworokąt ABCD jest trapezem prostokątnym. Ile stopni ma kąt α?`,['130°','50°','40°','140°'],0,`${LEG}: α = 180° − 50° = <b>130°</b>.`),
+ q('pf5-11b',`${quad({P: trap(10, 90, 65, 4), arcs: [['A', 'B', 'D', 'prosty'], ['D', 'A', 'C', 'prosty'], ['C', 'B', 'D', '115°', '115°'], ['B', 'C', 'A', 'β']], desc: 'Trapez prostokątny ABCD; kąt C ma 115°, kąt B oznaczony β'})}Czworokąt ABCD jest trapezem prostokątnym. Ile stopni ma kąt β?`,['115°','65°','25°','75°'],1,`${LEG}: β = 180° − 115° = <b>65°</b>.`),
+ q('pf5-11c',`${quad({P: trap(10, 70, 70, 4), arcs: [['A', 'B', 'D', '70°', '70°'], ['C', 'B', 'D', 'γ']], desc: 'Trapez równoramienny ABCD; kąt A ma 70°, kąt C oznaczony γ'})}${ISO('AB i CD')} Ile stopni ma kąt γ?`,['70°','20°','110°','120°'],2,`W trapezie równoramiennym kąty przy jednej podstawie są równe, więc kąt B też ma 70°. ${LEG}: γ = 180° − 70° = <b>110°</b>.`),
+ q('pf5-11d',`${quad({P: trap(10, 55, 48, 4), arcs: [['D', 'A', 'C', '125°', '125°'], ['B', 'C', 'A', '48°', '48°'], ['C', 'B', 'D', 'δ']], desc: 'Trapez ABCD; kąt D ma 125°, kąt B ma 48°, kąt C oznaczony δ'})}Czworokąt ABCD jest trapezem o podstawach AB i CD. Ile stopni ma kąt δ?`,['125°','48°','55°','132°'],3,`${LEG}. Kąt δ leży przy ramieniu BC razem z kątem 48°: δ = 180° − 48° = <b>132°</b>. (Kąt 55° to kąt A — leży przy drugim ramieniu.)`),
+ // Długości w trapezie z wysokościami
+ q('pf5-12a',`${quad({P: {A: [0, 0], B: [10, 0], C: [8, Math.sqrt(21)], D: [2, Math.sqrt(21)]}, heights: [['D', 'A', 'B', '', 'E'], ['C', 'A', 'B', '', 'F']], sides: [['D', 'C', '6 cm'], ['A', 'D', '5 cm'], ['A', 'E', '2 cm'], ['F', 'B', '2 cm'], ['A', 'B', 'a']], desc: 'Trapez z dwiema wysokościami; krótsza podstawa 6 cm, skrajne odcinki dłuższej podstawy po 2 cm'})}Ile ma podstawa <i>a</i>?`,['10 cm','8 cm','6 cm','12 cm'],0,'Wysokości odcinają prostokąt, więc środkowa część podstawy <i>a</i> ma tyle co krótsza podstawa — 6 cm. <i>a</i> = 2 + 6 + 2 = <b>10 cm</b>.'),
+ q('pf5-12b',`${quad({P: {A: [0, 0], B: [11, 0], C: [8, 4], D: [3, 4]}, heights: [['D', 'A', 'B', '', 'E'], ['C', 'A', 'B', '', 'F']], sides: [['D', 'C', '5 cm'], ['A', 'D', '5 cm'], ['A', 'E', '3 cm'], ['F', 'B', '3 cm'], ['C', 'B', 'c']], desc: 'Trapez z dwiema wysokościami; skrajne odcinki dłuższej podstawy po 3 cm, ramię AD 5 cm'})}Ile ma ramię <i>c</i>?`,['3 cm','5 cm','4 cm','8 cm'],1,'Wysokości odcinają z obu stron po 3 cm, więc trapez jest równoramienny — oba trójkąty przy ramionach są jednakowe. Ramię <i>c</i> = AD = <b>5 cm</b>.'),
+ q('pf5-12c',`${quad({P: {A: [0, 0], B: [13, 0], C: [10, 4], D: [3, 4]}, heights: [['D', 'A', 'B', '', 'E'], ['C', 'A', 'B', '', 'F']], sides: [['A', 'B', '13 cm'], ['D', 'C', '7 cm'], ['A', 'E', 'b']], desc: 'Trapez równoramienny z dwiema wysokościami; podstawy 13 cm i 7 cm'})}${ISO('AB i CD')} Ile ma odcinek <i>b</i>?`,['6 cm','10 cm','3 cm','7 cm'],2,'Środkowa część dłuższej podstawy ma 7 cm (tyle co CD). Na dwa jednakowe skrajne odcinki zostaje 13 − 7 = 6 cm, więc <i>b</i> = 6 : 2 = <b>3 cm</b>.'),
+ q('pf5-12d',`${quad({P: {A: [0, 0], B: [10, 0], C: [7, 4], D: [3, 4]}, heights: [['D', 'A', 'B', '', 'E'], ['C', 'A', 'B', '', 'F']], sides: [['D', 'C', '4 cm'], ['A', 'D', '5 cm'], ['A', 'E', '3 cm']], desc: 'Trapez równoramienny z dwiema wysokościami; krótsza podstawa 4 cm, ramię 5 cm, skrajny odcinek 3 cm'})}${ISO('AB i CD')} Jaki obwód ma ten trapez?`,['17 cm','20 cm','22 cm','24 cm'],3,'Dłuższa podstawa: 3 + 4 + 3 = 10 cm. Oba ramiona mają po 5 cm. Obwód: 10 + 5 + 4 + 5 = <b>24 cm</b>.'),
+ // Czworokąt z przekątnych
+ q('pf5-13a',CROSS('przecinają się, ale <b>nie</b> pod kątem prostym,', 3, 5),SHAPE_P,0,'Przekątne AC i BD dzielą się na połowy, więc powstał równoległobok. Mają różne długości (6 cm i 10 cm), więc to nie prostokąt, a nie są prostopadłe, więc to nie romb: to <b>równoległobok, który nie jest ani rombem, ani prostokątem</b>.'),
+ q('pf5-13b',CROSS('<b>prostopadłe</b> przecinają się', 2, 4),SHAPE_P,1,'Przekątne dzielą się na połowy i są prostopadłe — to romb. Mają różne długości (4 cm i 8 cm), więc nie jest to kwadrat: <b>romb, który nie jest kwadratem</b>.'),
+ q('pf5-13c',CROSS('przecinają się, ale <b>nie</b> pod kątem prostym,', 4, 4),SHAPE_P,2,'Przekątne dzielą się na połowy i są równe (po 8 cm) — to prostokąt. Nie są prostopadłe, więc to nie kwadrat: <b>prostokąt, który nie jest kwadratem</b>.'),
+ q('pf5-13d',CROSS('<b>prostopadłe</b> przecinają się', 3, 3),SHAPE_P,3,'Przekątne dzielą się na połowy, są równe (po 6 cm) i prostopadłe. Taki czworokąt to <b>kwadrat</b>.'),
+ // Trapez równoramienny z kątem 60°
+ q('pf5-14a','Jeden z kątów trapezu równoramiennego ma <b>60°</b>. Ile mają pozostałe kąty?',['60°, 120° i 120°','120°, 120° i 120°','60°, 60° i 60°','30°, 150° i 150°'],0,'Przy tej samej podstawie kąty są równe: drugi też ma 60°. Kąty przy ramieniu mają razem 180°, więc przy drugiej podstawie są dwa kąty po 120°. Pozostałe: <b>60°, 120° i 120°</b>.'),
+ q('pf5-14b','Trapez równoramienny ma podstawy <b>3 cm</b> i <b>7 cm</b>, a kąty przy dłuższej podstawie mają po <b>60°</b>. Ile ma każde ramię?',['2 cm','4 cm','3 cm','5 cm'],1,'Poprowadźmy przez wierzchołek krótszej podstawy odcinek równoległy do ramienia. Odetnie on równoległobok i trójkąt o kątach 60°, 60° i 60° — równoboczny, o boku 7 − 3 = 4 cm. Ramię ma <b>4 cm</b>.'),
+ q('pf5-14c','Trapez równoramienny ma podstawy <b>5 cm</b> i <b>9 cm</b>, a kąty przy dłuższej podstawie mają po <b>60°</b>. Jaki jest jego obwód?',['18 cm','26 cm','22 cm','14 cm'],2,'Odcinek równoległy do ramienia odcina trójkąt równoboczny o boku 9 − 5 = 4 cm, więc ramiona mają po 4 cm. Obwód: 9 + 5 + 4 + 4 = <b>22 cm</b>.'),
+ q('pf5-14d','Trapez równoramienny ma dłuższą podstawę <b>10 cm</b>, ramiona po <b>4 cm</b>, a kąty przy dłuższej podstawie po <b>60°</b>. Ile ma krótsza podstawa?',['4 cm','8 cm','2 cm','6 cm'],3,'Odcinek równoległy do ramienia odcina trójkąt równoboczny o boku równym ramieniu, czyli 4 cm. Krótsza podstawa to reszta dłuższej: 10 − 4 = <b>6 cm</b>.'),
+ // Sześciokąt foremny
+ q('pf5-15a',`${hexPf}Sześciokąt foremny ma wszystkie boki równe i wszystkie kąty równe. Jego wierzchołki połączono ze środkiem. Jakie trójkąty powstały?`,['równoboczne','prostokątne','rozwartokątne','różnoboczne'],0,'Kąt pełny przy środku dzieli się na 6 równych części: 360° : 6 = 60°. Każdy trójkąt jest równoramienny z kątem 60° między ramionami, więc pozostałe kąty też mają po 60° — trójkąty są <b>równoboczne</b>.'),
+ q('pf5-15b',`${hexPf}Sześciokąt foremny podzielono na 6 trójkątów równobocznych. Ile stopni ma kąt <b>sześciokąta</b>?`,['60°','120°','90°','135°'],1,'Przy każdym wierzchołku sześciokąta spotykają się dwa kąty trójkątów równobocznych: 60° + 60° = <b>120°</b>.'),
+ q('pf5-15c','Sześciokąt foremny ma bok <b>3 cm</b>. Jest on złożony z 6 trójkątów równobocznych o wspólnym wierzchołku w środku. Jak długa jest jego <b>najdłuższa</b> przekątna?',['3 cm','9 cm','6 cm','18 cm'],2,'Najdłuższa przekątna przechodzi przez środek i składa się z dwóch boków trójkątów równobocznych: 3 + 3 = <b>6 cm</b> — dwa razy więcej niż bok.'),
+ q('pf5-15d','Sześciokąt foremny narysowano cyrklem: na okręgu o promieniu <b>5 cm</b> odmierzano kolejne punkty co 5 cm i połączono je odcinkami. Jaki obwód ma ten sześciokąt?',['10 cm','25 cm','60 cm','30 cm'],3,'Każdy bok sześciokąta ma tyle, co rozstaw cyrkla: 5 cm. Boków jest 6: 6 · 5 = <b>30 cm</b>.'),
+ // Przekątne wielokątów
+ q('pf5-16a',`Ile przekątnych wychodzi z <b>jednego wierzchołka</b> sześciokąta? ${DIAGS}`,['3','6','4','9'],0,'Sześciokąt ma 6 wierzchołków. Pomijamy sam wierzchołek i jego dwóch sąsiadów: 6 − 3 = <b>3</b> przekątne.'),
+ q('pf5-16b',`Ile <b>wszystkich</b> przekątnych ma pięciokąt? ${DIAGS}`,['10','5','2','15'],1,'Z każdego z 5 wierzchołków wychodzą 5 − 3 = 2 przekątne: 5 · 2 = 10. Każdą przekątną policzyliśmy dwa razy (z obu jej końców), więc jest ich 10 : 2 = <b>5</b>.'),
+ q('pf5-16c',`Ile <b>wszystkich</b> przekątnych ma siedmiokąt? ${DIAGS}`,['28','21','14','4'],2,'Z każdego z 7 wierzchołków wychodzą 7 − 3 = 4 przekątne: 7 · 4 = 28. Każdą liczyliśmy dwa razy, więc jest ich 28 : 2 = <b>14</b>.'),
+ q('pf5-16d',`Ile <b>wszystkich</b> przekątnych ma ośmiokąt? ${DIAGS}`,['40','5','16','20'],3,'Z każdego z 8 wierzchołków wychodzi 8 − 3 = 5 przekątnych: 8 · 5 = 40. Każdą liczyliśmy dwa razy, więc jest ich 40 : 2 = <b>20</b>.'),
+ // Azymut
+ q('pf5-17a',`${AZ} Na jaki azymut idziesz, gdy kierujesz się na <b>południe</b>?`,['180°','90°','270°','360°'],0,'Od północy przez wschód (90°) do południa obracamy się o pół obrotu: azymut <b>180°</b>.'),
+ q('pf5-17b',`${AZ} Na jaki azymut idziesz, gdy kierujesz się na <b>zachód</b>?`,['90°','270°','180°','315°'],1,'Wschód to 90°, południe 180°, a zachód — trzy czwarte obrotu: azymut <b>270°</b>.'),
+ q('pf5-17c',`${AZ} Na jaki azymut idziesz, gdy kierujesz się na <b>północny wschód</b>?`,['135°','315°','45°','90°'],2,'Północny wschód leży w połowie między północą (0°) a wschodem (90°): azymut <b>45°</b>.'),
+ q('pf5-17d',`${AZ} Na jaki azymut idziesz, gdy kierujesz się na <b>południowy zachód</b>?`,['135°','315°','45°','225°'],3,'Południowy zachód leży w połowie między południem (180°) a zachodem (270°): azymut <b>225°</b>.'),
+];

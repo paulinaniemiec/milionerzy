@@ -6,7 +6,7 @@ import { algebraExamQuestions } from './algebra-exam-sets.js';
 import { powerExamQuestions } from './power-exam-sets.js';
 import { powerQuestions7, samePowerQuestions7, scientificQuestions7, scientificCalcQuestions7, squareRootQuestions7, rootEstimationQuestions7, rootPropertyQuestions7 } from './grade7-sets.js';
 import { axisQuestions } from './axis-sets.js';
-import { geometryQuestions5, angleQuestions5, measureQuestions5, triangleQuestions5, parallelogramQuestions5, trapezoidQuestions5 } from './geometry5-sets.js';
+import { geometryQuestions5, angleQuestions5, measureQuestions5, triangleQuestions5, parallelogramQuestions5, trapezoidQuestions5, reviewQuestions5 } from './geometry5-sets.js';
 import { angleQuestions8, angleTaskQuestions8, triangleInequalityQuestions8 } from './geometry8-sets.js';
 import { algebraQuestions8, multiplicationQuestions8, equationQuestions8 } from './algebra-sets.js';
 import { grade4Questions, axisQuestions4, additionQuestions4, estimationQuestions4, smartAdditionQuestions4, smartSubtractionQuestions4, reviewQuestions4, wordProblemQuestions4, multiplicationQuestions4, divisionQuestions4, smartMultiplicationQuestions4, smartDivisionQuestions4, reviewQuestions3_4 } from './grade4-sets.js';
@@ -116,6 +116,7 @@ export const SCENARIOS = [
  {id:'triangles-5', grade:5, section:'Figury geometryczne', title:'Trójkąty', description:'Rodzaje trójkątów, suma kątów, z jakich odcinków zbudujesz trójkąt, kąty z rysunków (także przyległe i wierzchołkowe), trójkąty równoramienne, obwody i zadania tekstowe.', questions:triangleQuestions5, ordered:true, award:{password:'Trzy boki, trzy kąty – znam na wylot trójkąty!', pluses:3}},
  {id:'parallelograms-5', grade:5, section:'Figury geometryczne', title:'Równoległoboki i romby', description:'Boki, przekątne i kąty równoległoboku, obwody, osie symetrii, wysokość (także w kratce), czwarty wierzchołek w kratce, kąty przy przedłużonym boku i zadania tekstowe.', questions:parallelogramQuestions5, ordered:true, award:{password:'Romb, równoległobok i wysokość też – teraz o nich wszystko wiesz!', pluses:2}},
  {id:'trapezoids-5', grade:5, section:'Figury geometryczne', title:'Trapezy', description:'Podstawy i ramiona, rodzaje trapezów, kąty przy ramieniu (także z rysunku), trapez równoramienny i prostokątny, długości odcinków, liczenie trapezów, kąt 45° i zadania tekstowe.', questions:trapezoidQuestions5, ordered:true, award:{password:'Dwie podstawy równoległe mam – z trapezem świetnie radę dam!', pluses:2}},
+ {id:'review-figures-5', grade:5, section:'Figury geometryczne', title:'Powtórzenie: figury geometryczne', description:'Cały dział II: proste i kąty, kąty wielokąta, obwody, kąty z rysunku, trójkąt równoramienny, romb i jego przekątne, trapezy, czworokąt z przekątnych oraz zadania na deser: sześciokąt foremny, przekątne wielokątów i azymut.', questions:reviewQuestions5, ordered:true},
  // Klasa 8: za milion zawsze 3 plusy, a hasło to nazwa zwierzęcia (inna w każdym zestawie).
  // Klasa 8 też ma działy (jak w podręczniku), a zestawy egzaminacyjne mają dział „Przygotowanie do egzaminu”.
  {id:'diagrams', grade:8, section:'Statystyka i prawdopodobieństwo', title:'Diagramy i wykresy', description:'Nowe zadania w stylu egzaminu ósmoklasisty. Każde z innym wykresem.', questions:diagramQuestions, award:{onlyMillion:true}},

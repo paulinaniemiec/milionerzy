@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {SCENARIOS, makeRound, restoreRound} from '../js/scenarios.js';
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===4).map(s=>s.title), ['Zegary, kalendarz i jednostki długości', 'Oś liczbowa', 'Dodawanie i odejmowanie', 'Szacowanie', 'Sprytne dodawanie', 'Sprytne odejmowanie', 'Powtórzenie: dodawanie i odejmowanie', 'Jak rozwiązywać zadania tekstowe', 'Tabliczka mnożenia', 'Tabliczka dzielenia', 'Sprytne mnożenie', 'Sprytne dzielenie', 'Powtórzenie: mnożenie i dzielenie']);
-assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.title), ['Podzielność i wielokrotności', 'Liczby pierwsze i złożone', 'Potęgowanie', 'Cyfry rzymskie', 'Kolejność wykonywania działań', 'Płaszczyzna, proste, półproste, odcinki', 'Kąty', 'Mierzenie kątów', 'Trójkąty', 'Równoległoboki i romby', 'Trapezy']);
-assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.section), ['Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne']);
+assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.title), ['Podzielność i wielokrotności', 'Liczby pierwsze i złożone', 'Potęgowanie', 'Cyfry rzymskie', 'Kolejność wykonywania działań', 'Płaszczyzna, proste, półproste, odcinki', 'Kąty', 'Mierzenie kątów', 'Trójkąty', 'Równoległoboki i romby', 'Trapezy', 'Powtórzenie: figury geometryczne']);
+assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.section), ['Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne']);
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===7).map(s=>s.title), [
  'Procenty na rozgrzewkę', 'Procenty w życiu, zestaw 1', 'Procenty w praktyce, zestaw 2', 'Procenty — zadania egzaminacyjne', 'Potęgi', 'Potęgi o tych samych podstawach', 'Notacja wykładnicza', 'Obliczenia w notacji wykładniczej', 'Potęgi — zadania egzaminacyjne', 'Pierwiastek kwadratowy', 'Szacowanie pierwiastków', 'Własności pierwiastkowania',
 ]);
@@ -15,9 +15,9 @@ assert.deepEqual(SCENARIOS.filter(s=>s.grade===7).map(s=>s.section), ['Procenty'
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===8).map(s=>s.title), [
  'Diagramy i wykresy', 'Prawdopodobieństwo', 'Liczby na osi liczbowej', 'Wyrażenia algebraiczne', 'Mnożenie sum algebraicznych', 'Równania', 'Własności kątów', 'Kąty — zadania', 'Nierówność trójkąta', 'Przygotowanie do egzaminu', 'Procenty — zadania egzaminacyjne', 'Wyrażenia algebraiczne — zadania egzaminacyjne', 'Potęgi — zadania egzaminacyjne',
 ]);
-assert.equal(SCENARIOS.length,49);
+assert.equal(SCENARIOS.length,50);
 const all=SCENARIOS.flatMap(s=>s.questions);
-assert.equal(new Set(all.map(q=>q.id)).size,2126);
+assert.equal(new Set(all.map(q=>q.id)).size,2194);
 for(const s of SCENARIOS) {
  for(const q of s.questions) {
   assert.equal(q.answers.length,4,q.id);
@@ -1410,6 +1410,78 @@ const pair=a=>a.match(/\d+/g).map(Number);
 only('rw5-16a',a=>{const [x,y]=pair(a);return x+y===180&&y-x===30;});only('rw5-16b',a=>{const [x,y]=pair(a);return x+y===180&&y===2*x;});
 only('rw5-16c',a=>{const [x,y]=pair(a);return x===2*35&&x+y===180;});only('rw5-16d',a=>{const [x,y]=pair(a);return 2*x===100&&x+y===180;});
 console.log('PASS: grade 5 parallelograms and trapezoids — all 124 answer keys measured on drawings or computed');
+}
+
+// Klasa 5: powtórzenie działu „Figury geometryczne” — kąty, proste i długości mierzone na rysunkach, reszta liczona niezależnie z treści.
+{
+const pf=SCENARIOS.find(s=>s.id==='review-figures-5');
+assert.equal(pf.grade,5);assert.equal(pf.section,'Figury geometryczne');assert.equal(pf.ordered,true);assert.equal(pf.award,undefined);
+assert.equal(pf.questions.length,68);
+assert.deepEqual([...new Set(pf.questions.map(q=>q.sourceGroup))],Array.from({length:17},(_,i)=>`pf5-${i+1}`));
+assert.deepEqual([0,1,2,3].map(i=>pf.questions.filter(q=>q.correct===i).length),[17,17,17,17]);
+assert.deepEqual(SCENARIOS.filter(s=>s.questions===pf.questions).map(s=>s.grade),[5]);
+const xy=s=>s.split(',').map(Number), num=a=>parseFloat(a.replace(',','.')), near=(a,b,e=0.5)=>Math.abs(a-b)<e, len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const only=(id,ok)=>assert.deepEqual(ask(id).answers.filter(ok),[selected(id)],id);
+const dirDeg=(v,p)=>Math.atan2(-(p[1]-v[1]),p[0]-v[0])*180/Math.PI, ccw=(v,a,b)=>((dirDeg(v,b)-dirDeg(v,a))%360+360)%360;
+const arcs=id=>{const r={};for(const m of ask(id).q.matchAll(/data-arc="([^"]+)" data-v="([^"]+)" data-a="([^"]+)" data-b="([^"]+)"/g))(r[m[1]]??=[]).push(ccw(xy(m[2]),xy(m[3]),xy(m[4])));return r;};
+const labels=id=>[...ask(id).q.matchAll(/data-side="([^;]+);([^"]+)" data-len="([^"]+)"/g)].map(m=>({l:len(xy(m[1]),xy(m[2])),t:m[3]}));
+const scale=id=>{const n=labels(id).filter(x=>/^\d/.test(x.t));assert(n.length,id);const k=n.map(x=>x.l/num(x.t));assert(k.every(v=>Math.abs(v/k[0]-1)<0.02),id+' labels to scale');return k[0];};
+const ids=g=>['a','b','c','d'].map(l=>g+l);
+for(const q of pf.questions){
+ // Łuki: podpis w stopniach = miara na rysunku, kwadracik = 90°; pytanie o kąt oznaczony literą — odpowiedź zmierzona na rysunku.
+ for(const [n,ds] of Object.entries(arcs(q.id)))for(const d of ds){if(n==='prosty')assert(near(d,90),q.id);else if(/°$/.test(n))assert(near(d,num(n)),q.id+' '+n);}
+ const L=q.q.match(/kąt ([αβγδ])\?/);if(L)only(q.id,a=>near(num(a),arcs(q.id)[L[1]][0]));
+ if(labels(q.id).some(x=>/^\d/.test(x.t)))scale(q.id);
+}
+// Proste: równoległość i prostopadłość z kierunków na rysunku.
+{const L=Object.fromEntries([...ask('pf5-3a').q.matchAll(/data-kind="line" data-name="(\w)" x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)].map(m=>[m[1],[m[4]-m[2],m[5]-m[3]]]));
+ const cr=(u,v)=>(u[0]*v[1]-u[1]*v[0])/Math.hypot(...u)/Math.hypot(...v), dt=(u,v)=>(u[0]*v[0]+u[1]*v[1])/Math.hypot(...u)/Math.hypot(...v);
+ const names=Object.keys(L).sort(), pairs=names.flatMap((a,i)=>names.slice(i+1).map(b=>[a,b]));
+ const parallel=(a,b)=>Math.abs(cr(L[a],L[b]))<0.01, perp=(a,b)=>Math.abs(dt(L[a],L[b]))<0.01;
+ for(const [a,b] of pairs)assert(parallel(a,b)||perp(a,b)||(Math.abs(cr(L[a],L[b]))>0.2&&Math.abs(dt(L[a],L[b]))>0.2),'pf5-3 clear '+a+b);
+ const plain=a=>a.replace(/<[^>]+>/g,'');
+ only('pf5-3a',a=>names.filter(x=>x!=='n'&&parallel('n',x)).join()===plain(a));
+ only('pf5-3b',a=>names.filter(x=>x!=='p'&&perp('p',x)).join()===plain(a));
+ only('pf5-3c',a=>+a===pairs.filter(([a,b])=>perp(a,b)).length);
+ only('pf5-3d',a=>+a===pairs.filter(([a,b])=>!parallel(a,b)&&!perp(a,b)).length);}
+// Kąty wielokąta: miary kątów wewnętrznych z współrzędnych (każdy wyraźnie różny od 90°, chyba że prosty).
+{const inner=P=>{const n=P.length;let A=0;for(let i=0;i<n;i++)A+=P[i][0]*P[(i+1)%n][1]-P[(i+1)%n][0]*P[i][1];return P.map((v,i)=>{const p=P[(i+n-1)%n],q=P[(i+1)%n],a=[v[0]-p[0],v[1]-p[1]],b=[q[0]-v[0],q[1]-v[1]];return 180-Math.sign(A)*Math.atan2(a[0]*b[1]-a[1]*b[0],a[0]*b[0]+a[1]*b[1])*180/Math.PI;});};
+ const kinds={ostrych:d=>d<90,prostych:d=>near(d,90,1e-9),rozwartych:d=>d>90&&d<180};
+ for(const id of ids('pf5-4')){const I=inner(ask(id).q.match(/data-poly="pf" points="([^"]+)"/)[1].split(' ').map(xy));assert(I.every(d=>near(d,90,1e-9)||Math.abs(d-90)>15),id);
+  const k=ask(id).q.match(/kątów <b>(\w+)<\/b>/)[1];only(id,a=>+a===I.filter(kinds[k]).length);}}
+// Obwody i długości z rysunków (podpisy w skali).
+const quadP=id=>ask(id).q.match(/data-quad="ABCD" points="([^"]+)"/)[1].split(' ').map(xy);
+for(const id of ids('pf5-7')){const P=quadP(id),k=scale(id);only(id,a=>near(num(a),[0,1,2,3].reduce((s,i)=>s+len(P[i],P[(i+1)%4]),0)/k,0.05));}
+for(const id of ['pf5-12a','pf5-12b','pf5-12c']){const k=scale(id),L=ask(id).q.match(/(?:podstawa|ramię|odcinek) <i>(\w)<\/i>\?/)[1],m=labels(id).filter(x=>x.t===L);assert(m.length,id);only(id,a=>m.every(x=>near(x.l/k,num(a),0.05)));}
+{const P=quadP('pf5-12d'),k=scale('pf5-12d');assert(near(len(P[0],P[3]),len(P[1],P[2]),0.5));only('pf5-12d',a=>near(num(a),[0,1,2,3].reduce((s,i)=>s+len(P[i],P[(i+1)%4]),0)/k,0.05));}
+// Treść.
+const K=['ostry','prosty','rozwarty','wklęsły'];
+for(const id of ids('pf5-2')){const d=+ask(id).q.match(/<b>(\d+)°<\/b>/)[1];only(id,a=>a===K[d<90?0:d===90?1:d<180?2:3]);}
+assert.deepEqual(ids('pf5-1').map(id=>ask(id).correct),[0,1,2,3]);assert.deepEqual(ids('pf5-5').map(id=>ask(id).correct),[0,1,2,3]);
+only('pf5-5d',a=>num(a)===180-70);
+only('pf5-8a',a=>num(a)===24/4);only('pf5-8b',a=>num(a)===2*(7+4)/2-5);only('pf5-8c',a=>a===`${4*35/10} cm`);only('pf5-8d',a=>a===`9 cm, ${(30-18)/2} cm i ${(30-18)/2} cm`);
+const two=a=>a.match(/\d+/g).map(Number);
+only('pf5-9a',a=>{const [x,y]=two(a);return x===y&&100+x+y===180;});only('pf5-9b',a=>{const [x,y]=two(a);return x===y&&90+x+y===180;});
+only('pf5-9c',a=>{const [x,y]=two(a);return x===35&&35+x+y===180;});only('pf5-9d',a=>a===`70° i ${180-140}° albo ${(180-70)/2}° i ${(180-70)/2}°`);
+// Romb o przekątnych 2 i 6 (połówki 1 i 3) oraz kwadrat: rodzaj trójkątów z kątów.
+{const kind=(s)=>{const [a,b,c]=s,ang=(o,p,q)=>Math.acos((p*p+q*q-o*o)/(2*p*q))*180/Math.PI,A=[ang(a,b,c),ang(b,a,c),ang(c,a,b)];
+  return `${Math.abs(a-b)<1e-9||Math.abs(b-c)<1e-9||Math.abs(a-c)<1e-9?'równoramienne':'różnoboczne'} i ${A.some(d=>near(d,90,1e-6))?'prostokątne':A.some(d=>d>90)?'rozwartokątne':'ostrokątne'}`;};
+ const s=Math.hypot(1,3);only('pf5-10a',a=>a===kind([s,s,2]));only('pf5-10b',a=>a===kind([s,s,6]));only('pf5-10c',a=>a===kind([1,3,s]));only('pf5-10d',a=>a===kind([1,1,Math.SQRT2]));}
+// Czworokąt z przekątnych: wierzchołki A, C na jednej prostej, B, D na drugiej (kąt 90° albo 60°).
+{const S4=['równoległobok, który nie jest ani rombem, ani prostokątem','romb, który nie jest kwadratem','prostokąt, który nie jest kwadratem','kwadrat'];
+ for(const id of ids('pf5-13')){const q=ask(id).q,r=q.includes('<b>prostopadłe</b>')?90:60,[pa,pb]=[...q.matchAll(/= (\d+) cm<\/b>/g)].map(m=>+m[1]);
+  const t=r*Math.PI/180,P=[[pa,0],[pb*Math.cos(t),pb*Math.sin(t)],[-pa,0],[-pb*Math.cos(t),-pb*Math.sin(t)]],S=[0,1,2,3].map(i=>len(P[i],P[(i+1)%4]));
+  const rhomb=S.every(x=>near(x,S[0],1e-9)),rect=near(len(P[0],P[2]),len(P[1],P[3]),1e-9);only(id,a=>a===S4[rhomb&&rect?3:rect?2:rhomb?1:0]);}}
+only('pf5-14a',a=>JSON.stringify(two(a).sort())===JSON.stringify([60,180-60,180-60].sort()));
+// Trapez równoramienny z kątem 60°: rzut ramienia na podstawę to połowa ramienia.
+only('pf5-14b',a=>near(num(a)/2,(7-3)/2,1e-9));only('pf5-14c',a=>num(a)===5+9+2*(9-5));only('pf5-14d',a=>num(a)===10-2*(4/2));
+// Sześciokąt foremny na rysunku: równe boki i odległości od środka.
+{const P=ask('pf5-15a').q.match(/data-hex="6" points="([^"]+)"/)[1].split(' ').map(xy),O=[200,118];assert(P.every((p,i)=>near(len(p,P[(i+1)%6]),len(p,O),1)));}
+only('pf5-15a',a=>a==='równoboczne');only('pf5-15b',a=>num(a)===180-360/6);only('pf5-15c',a=>num(a)===2*3);only('pf5-15d',a=>num(a)===6*5);
+only('pf5-16a',a=>+a===6-3);only('pf5-16b',a=>+a===5*2/2);only('pf5-16c',a=>+a===7*4/2);only('pf5-16d',a=>+a===8*5/2);
+const AZ={'południe':180,'zachód':270,'północny wschód':45,'południowy zachód':225};
+for(const id of ids('pf5-17')){const d=ask(id).q.match(/na <b>([^<]+)<\/b>\?/)[1];only(id,a=>num(a)===AZ[d]);}
+console.log('PASS: grade 5 figures review — all 68 answer keys measured on drawings or computed');
 }
 
 // Klasa 7, dział „Pierwiastki”: pierwiastek kwadratowy — każdy klucz liczony niezależnie (Math.sqrt), poprawna odpowiedź jedyna o dobrej wartości.
