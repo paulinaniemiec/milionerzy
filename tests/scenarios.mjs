@@ -1707,12 +1707,13 @@ console.log('PASS: grade 8 angles, angle tasks, triangle inequality — every an
 {
 const S=id=>SCENARIOS.find(s=>s.id===id);
 const sets=[['cube-root-7','tr7',14],['cube-root-ops-7','ds7',14],['powers-roots-7','pp7',13],['review-roots-7','rp7',17]];
-for(const [id,pre,groups] of sets){const s=S(id);assert.equal(s.grade,7);assert.equal(s.section,'Pierwiastki');assert.equal(s.ordered,true);assert.equal(s.award,undefined);
+const pluses={'cube-root-7':1,'cube-root-ops-7':2,'powers-roots-7':2,'review-roots-7':3};
+for(const [id,pre,groups] of sets){const s=S(id);assert.equal(s.grade,7);assert.equal(s.section,'Pierwiastki');assert.equal(s.ordered,true);assert.deepEqual(s.award,{pluses:pluses[id]});
  assert.deepEqual([...new Set(s.questions.map(q=>q.sourceGroup))],Array.from({length:groups},(_,i)=>`${pre}-${i+1}`));assert.equal(s.questions.length,groups*4);
  for(let g=1;g<=groups;g++)assert.deepEqual(s.questions.filter(q=>q.sourceGroup===`${pre}-${g}`).map(q=>q.correct).sort(),[0,1,2,3],`${pre}-${g} permutation`);}
 const e7=S('root-exam-7'),e8=S('root-exam-8');
 assert.equal(e7.questions,e8.questions);assert.equal(e7.section,'Pierwiastki');assert.equal(e8.section,'Przygotowanie do egzaminu');
-assert.equal(e7.ordered,true);assert.equal(e8.ordered,true);assert.equal(e7.award,undefined);assert.deepEqual(e8.award,{onlyMillion:true});
+assert.equal(e7.ordered,true);assert.equal(e8.ordered,true);assert.deepEqual(e7.award,{pluses:3});assert.deepEqual(e8.award,{onlyMillion:true});
 assert.deepEqual(SCENARIOS.filter(s=>s.questions===e7.questions).map(s=>s.grade).sort(),[7,8]);
 assert.equal(e7.questions.length,23);assert.equal(new Set(e7.questions.map(q=>q.sourceGroup)).size,23);
 const Q=Object.fromEntries([...sets.map(([id])=>id),'root-exam-7'].flatMap(id=>S(id).questions.map(q=>[q.id,q])));

@@ -418,10 +418,13 @@ function finish() {
   if (S.outcome !== 'won') sound.ambient();
   $('#teacher-award').hidden = S.outcome !== 'won';
   // Zestaw może mieć własną nagrodę: hasło do powiedzenia nauczycielce za plusy.
+  // Bez `password`: same plusy za ukończenie quizu (jak domyślna nagroda, ale z inną liczbą plusów).
   // `onlyMillion`: sam milion, bez hasła i plusów (klasa 8 — plusy przyznaje nauczycielka).
   const award = activeScenario.award, onlyMillion = !!award?.onlyMillion;
   $('#award-caption').innerHTML = onlyMillion
     ? 'Brawo! Hubert Urbański wręcza Ci milion!'
+    : award && !award.password
+    ? `Brawo! Hubert Urbański wręcza Ci milion i <strong>${award.pluses} ${plusWord(award.pluses)} za ukończenie quizu!</strong>`
     : award
     ? `Brawo! Hubert Urbański wręcza Ci milion! Twoje hasło:<br><span class="award-password">${award.password}</span><strong>Przyjdź do mnie i powiedz hasło, a dostaniesz za nie ${award.pluses} ${plusWord(award.pluses)}!</strong>`
     : DEFAULT_AWARD.caption;
