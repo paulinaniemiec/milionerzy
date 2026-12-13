@@ -172,6 +172,8 @@ main { position: fixed; inset: 56px 0 0 0; }
 .sqrt { display: inline-flex; align-items: stretch; white-space: nowrap; margin: 0 .05em; }
 .sqrt::before { content: '√'; align-self: flex-end; line-height: 1.1; }
 .sqrt > span { border-top: 1.5px solid currentColor; padding: .08em .12em 0 .08em; display: inline-flex; align-items: center; }
+/* Pierwiastek sześcienny: mała trójka przed znakiem √ (flex: order −1 stawia ją przed ::before). */
+.sqrt > .root-index { order: -1; align-self: flex-start; font-size: .55em; line-height: 1; margin: .15em -.5em 0 .15em; }
 sup { font-size: .65em; line-height: 0; }
 
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }

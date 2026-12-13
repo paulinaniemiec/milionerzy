@@ -4,20 +4,20 @@ assert.deepEqual(SCENARIOS.filter(s=>s.grade===4).map(s=>s.title), ['Zegary, kal
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.title), ['Podzielność i wielokrotności', 'Liczby pierwsze i złożone', 'Potęgowanie', 'Cyfry rzymskie', 'Kolejność wykonywania działań', 'Płaszczyzna, proste, półproste, odcinki', 'Kąty', 'Mierzenie kątów', 'Trójkąty', 'Równoległoboki i romby', 'Trapezy', 'Powtórzenie: figury geometryczne']);
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===5).map(s=>s.section), ['Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Liczby naturalne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne', 'Figury geometryczne']);
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===7).map(s=>s.title), [
- 'Procenty na rozgrzewkę', 'Procenty w życiu, zestaw 1', 'Procenty w praktyce, zestaw 2', 'Procenty — zadania egzaminacyjne', 'Potęgi', 'Potęgi o tych samych podstawach', 'Notacja wykładnicza', 'Obliczenia w notacji wykładniczej', 'Potęgi — zadania egzaminacyjne', 'Pierwiastek kwadratowy', 'Szacowanie pierwiastków', 'Własności pierwiastkowania',
+ 'Procenty na rozgrzewkę', 'Procenty w życiu, zestaw 1', 'Procenty w praktyce, zestaw 2', 'Procenty — zadania egzaminacyjne', 'Potęgi', 'Potęgi o tych samych podstawach', 'Notacja wykładnicza', 'Obliczenia w notacji wykładniczej', 'Potęgi — zadania egzaminacyjne', 'Pierwiastek kwadratowy', 'Szacowanie pierwiastków', 'Własności pierwiastkowania', 'Pierwiastek trzeciego stopnia', 'Działania na pierwiastkach sześciennych', 'Działania na potęgach i pierwiastkach', 'Powtórzenie: pierwiastki', 'Pierwiastki — zadania egzaminacyjne',
 ]);
 // Klasy 4, 7 i 8 są podzielone na działy.
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===4).map(s=>s.section), ['Zaczynamy przygodę z matematyką', ...Array(6).fill('Dodawanie i odejmowanie'), ...Array(6).fill('Mnożenie i dzielenie')]);
 // Klasa 8: za milion bez hasła i plusów — plusy przyznaje nauczycielka.
 {const g8=SCENARIOS.filter(s=>s.grade===8);assert(g8.every(s=>JSON.stringify(s.award)==='{"onlyMillion":true}'),'grade 8: only the million');}
-assert.deepEqual(SCENARIOS.filter(s=>s.grade===8).map(s=>s.section), ['Statystyka i prawdopodobieństwo', 'Statystyka i prawdopodobieństwo', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Figury na płaszczyźnie', 'Figury na płaszczyźnie', 'Figury na płaszczyźnie', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu']);
-assert.deepEqual(SCENARIOS.filter(s=>s.grade===7).map(s=>s.section), ['Procenty', 'Procenty', 'Procenty', 'Procenty', 'Potęgi', 'Potęgi', 'Potęgi', 'Potęgi', 'Potęgi', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki']);
+assert.deepEqual(SCENARIOS.filter(s=>s.grade===8).map(s=>s.section), ['Statystyka i prawdopodobieństwo', 'Statystyka i prawdopodobieństwo', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Wyrażenia algebraiczne i równania', 'Figury na płaszczyźnie', 'Figury na płaszczyźnie', 'Figury na płaszczyźnie', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu', 'Przygotowanie do egzaminu']);
+assert.deepEqual(SCENARIOS.filter(s=>s.grade===7).map(s=>s.section), ['Procenty', 'Procenty', 'Procenty', 'Procenty', 'Potęgi', 'Potęgi', 'Potęgi', 'Potęgi', 'Potęgi', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki', 'Pierwiastki']);
 assert.deepEqual(SCENARIOS.filter(s=>s.grade===8).map(s=>s.title), [
- 'Diagramy i wykresy', 'Prawdopodobieństwo', 'Liczby na osi liczbowej', 'Wyrażenia algebraiczne', 'Mnożenie sum algebraicznych', 'Równania', 'Własności kątów', 'Kąty — zadania', 'Nierówność trójkąta', 'Przygotowanie do egzaminu', 'Procenty — zadania egzaminacyjne', 'Wyrażenia algebraiczne — zadania egzaminacyjne', 'Potęgi — zadania egzaminacyjne',
+ 'Diagramy i wykresy', 'Prawdopodobieństwo', 'Liczby na osi liczbowej', 'Wyrażenia algebraiczne', 'Mnożenie sum algebraicznych', 'Równania', 'Własności kątów', 'Kąty — zadania', 'Nierówność trójkąta', 'Przygotowanie do egzaminu', 'Procenty — zadania egzaminacyjne', 'Wyrażenia algebraiczne — zadania egzaminacyjne', 'Potęgi — zadania egzaminacyjne', 'Pierwiastki — zadania egzaminacyjne',
 ]);
-assert.equal(SCENARIOS.length,50);
+assert.equal(SCENARIOS.length,56);
 const all=SCENARIOS.flatMap(s=>s.questions);
-assert.equal(new Set(all.map(q=>q.id)).size,2194);
+assert.equal(new Set(all.map(q=>q.id)).size,2449);
 for(const s of SCENARIOS) {
  for(const q of s.questions) {
   assert.equal(q.answers.length,4,q.id);
@@ -1701,4 +1701,147 @@ for(const [l,x,y] of [['a',4,9],['b',5,8],['c',6,6],['d',10,3]]){let n=0;for(let
 const perim=(x,y,best)=>{const c=[];for(let z=1;z<60;z++)if(tri(x,y,z))c.push(x+y+z);return best(...c);};
 assert.equal(key('nt8-16a'),`${perim(7,11,Math.max)} cm`);assert.equal(key('nt8-16b'),`${perim(5,9,Math.max)} cm`);assert.equal(key('nt8-16c'),`${perim(8,8,Math.max)} cm`);assert.equal(key('nt8-16d'),`${perim(12,4,Math.min)} cm`);
 console.log('PASS: grade 8 angles, angle tasks, triangle inequality — every angle measured on drawings, all keys computed');
+}
+
+// Klasa 7, dział „Pierwiastki”: III.4, III.5, III.6, powtórzenie i zadania egzaminacyjne (także klasa 8). Klucze liczone niezależnie.
+{
+const S=id=>SCENARIOS.find(s=>s.id===id);
+const sets=[['cube-root-7','tr7',14],['cube-root-ops-7','ds7',14],['powers-roots-7','pp7',13],['review-roots-7','rp7',17]];
+for(const [id,pre,groups] of sets){const s=S(id);assert.equal(s.grade,7);assert.equal(s.section,'Pierwiastki');assert.equal(s.ordered,true);assert.equal(s.award,undefined);
+ assert.deepEqual([...new Set(s.questions.map(q=>q.sourceGroup))],Array.from({length:groups},(_,i)=>`${pre}-${i+1}`));assert.equal(s.questions.length,groups*4);
+ for(let g=1;g<=groups;g++)assert.deepEqual(s.questions.filter(q=>q.sourceGroup===`${pre}-${g}`).map(q=>q.correct).sort(),[0,1,2,3],`${pre}-${g} permutation`);}
+const e7=S('root-exam-7'),e8=S('root-exam-8');
+assert.equal(e7.questions,e8.questions);assert.equal(e7.section,'Pierwiastki');assert.equal(e8.section,'Przygotowanie do egzaminu');
+assert.equal(e7.ordered,true);assert.equal(e8.ordered,true);assert.equal(e7.award,undefined);assert.deepEqual(e8.award,{onlyMillion:true});
+assert.deepEqual(SCENARIOS.filter(s=>s.questions===e7.questions).map(s=>s.grade).sort(),[7,8]);
+assert.equal(e7.questions.length,23);assert.equal(new Set(e7.questions.map(q=>q.sourceGroup)).size,23);
+const Q=Object.fromEntries([...sets.map(([id])=>id),'root-exam-7'].flatMap(id=>S(id).questions.map(q=>[q.id,q])));
+const key=id=>Q[id].answers[Q[id].correct];
+const ev=html=>{let t=html.replace(/<\/?b>|<\/?i>/g,'');let prev;
+ do{prev=t;
+  t=t.replace(/(−?)(\d+)<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'$1($2+($3)/($4))')
+   .replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'(($1)/($2))')
+   .replace(/<span class="sqrt"><sup class="root-index">3<\/sup><span>([^<]*)<\/span><\/span>/g,'Math.cbrt($1)')
+   .replace(/<span class="sqrt"><span>([^<]*)<\/span><\/span>/g,'Math.sqrt($1)')
+   .replace(/([\d)])(Math)/g,'$1*$2');
+ }while(t!==prev);
+ if(t.includes('<')||/[a-zł]{3,}/.test(t.replace(/Math\.(sqrt|cbrt)/g,'').replace(/ (cm|dm|m)[²³]?$/,'')))return NaN;
+ t=t.replace(/ (cm|dm|m)[²³]?$/,'').replace(/−/g,'-').replace(/·/g,'*').replace(/:/g,'/').replace(/(\d),(\d)/g,'$1.$2').replace(/ /g,'');
+ try{return Function(`return ${t}`)();}catch{return NaN;}};
+const close=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b));
+const only=(id,v)=>{const q=Q[id];const vals=q.answers.map(ev);assert.deepEqual(q.answers.filter((a,i)=>close(vals[i],v)),[key(id)],`${id}: ${vals} vs ${v}`);
+ assert(vals.every((x,i)=>vals.every((y,j)=>i===j||Number.isNaN(x)||Number.isNaN(y)||!close(x,y))),id+' distinct values');};
+const r=Math.sqrt,c=Math.cbrt;
+const count=(lo,hi)=>{let n=0;for(let k=0;k<100;k++)if(k>lo&&k<hi)n++;return n;};
+const V={
+ // III.4
+ 'tr7-1a':c(64),'tr7-1b':c(125),'tr7-1c':c(1000),'tr7-1d':c(343),
+ 'tr7-2a':c(-8),'tr7-2b':c(-27),'tr7-2c':c(-1),'tr7-2d':c(-216),
+ 'tr7-3a':c(64),'tr7-3b':c(1000),'tr7-3c':10*c(8),'tr7-3d':c(1000)+c(512)+c(216),
+ 'tr7-4a':c(.008),'tr7-4b':c(.027),'tr7-4c':c(-.064),'tr7-4d':c(.001),
+ 'tr7-5a':c(8/27),'tr7-5b':c(1/125),'tr7-5c':c(-64/125),'tr7-5d':c(27/1000),
+ 'tr7-6a':c(17)**3,'tr7-6b':c((-4)**3),'tr7-6c':c(-343)**3,'tr7-6d':c(12*12*12),
+ 'tr7-7a':c(125)+c(8),'tr7-7b':c(-1000)+c(27),'tr7-7c':c(512)-c(-216),'tr7-7d':c(216)+c((-4)**3),
+ 'tr7-8a':c(3+3/8),'tr7-8b':c(2+10/27),'tr7-8c':c(1+61/64),'tr7-8d':c(-(4+17/27)),
+ 'tr7-10a':r(64)-c(64),'tr7-10b':c(-.001)+r(6.25),'tr7-10c':-r(144)-c(-512),'tr7-10d':c(-.008)-c(-8),
+ 'tr7-11a':(-5)**3,'tr7-11b':1**3-4,'tr7-11c':5**3/5,'tr7-11d':.3**3,
+ 'tr7-12a':count(c(10),c(127)),'tr7-12b':count(c(2),c(200)),'tr7-12c':count(c(30),c(600)),'tr7-12d':count(c(20),c(100)),
+ 'tr7-13a':c(27+64+125),'tr7-13b':c(196-169),'tr7-13c':c(216+27+100),'tr7-13d':c(4+c(64)),
+ 'tr7-14a':c(4*8*16),'tr7-14b':c(8000)/c(64),'tr7-14c':(3+2+1)-c(125),'tr7-14d':3*c(64),
+ // III.5
+ 'ds7-1a':c(8*125),'ds7-1b':c(-27*125),'ds7-1c':c(64*.008),'ds7-1d':c(-8*64),
+ 'ds7-2a':c(-125/512),'ds7-2b':c(1000/216),'ds7-2c':c(343/512),'ds7-2d':c(27/-64),
+ 'ds7-3a':c(216+125+1+1),'ds7-3b':c(1000-488),'ds7-3c':c(64+61),'ds7-3d':c(27+37),
+ 'ds7-4a':c(2)*c(4),'ds7-4b':c(25)*c(5),'ds7-4c':c(3)*c(9),'ds7-4d':c(16)*c(32),
+ 'ds7-5a':c(-6.4)*c(10),'ds7-5b':c(2)*c(.032),'ds7-5c':c(320)*c(.2),'ds7-5d':c(.6)*c(.36),
+ 'ds7-6a':c(54)/c(-2),'ds7-6b':c(540)/c(20),'ds7-6c':c(640)/c(-10),'ds7-6d':c(750)/c(6),
+ 'ds7-7a':2*c(3),'ds7-7b':3*c(4),'ds7-7c':10*c(-1.1),'ds7-7d':.5*c(56),
+ 'ds7-8a':c(16),'ds7-8b':c(54),'ds7-8c':c(-250),'ds7-8d':c(375),
+ 'ds7-9a':c(-9000),'ds7-9b':c(459),'ds7-9c':c(800),'ds7-9d':c(-243),
+ 'ds7-10a':c(16)+c(54),'ds7-10b':c(40)+c(-135),'ds7-10c':c(16)+c(128),'ds7-10d':7*c(4)+2*c(-4),
+ 'ds7-11a':6*c(9)-2*c(9)-3,'ds7-11b':c(375)-c(24)-c(-8),'ds7-11c':c(-80)+c(-10),'ds7-11d':c(625)-c(40),
+ 'ds7-12a':c(375)-c(24),'ds7-12b':c(625)-c(40),'ds7-12c':c(16)+c(54),'ds7-12d':c(128)-c(16),
+ 'ds7-13a':2*1.71,'ds7-13b':(c(40)/c(5))*1.71,'ds7-13c':(c(135)/c(5))*1.71,'ds7-13d':(c(5e6)/c(5))*1.71,
+ 'ds7-14a':c(c(4)*c(6)*c(9)),'ds7-14b':c(c(2)*c(4)*2),'ds7-14c':c(c(5)*c(25)*8),'ds7-14d':c(c(3)*c(9)*8),
+ // III.6
+ 'pp7-1a':Math.abs(-17),'pp7-1b':Math.abs(-10),'pp7-1c':Math.abs(-1.5),'pp7-1d':23,
+ 'pp7-2a':r(28)**2-r(16)**2,'pp7-2b':c(27**3)+c(3**3),'pp7-2c':c(9)**3-c(19)**3,'pp7-2d':r(64)**3-c(64),
+ 'pp7-3a':r(3)**4-c(27),'pp7-3b':c(2)**6,'pp7-3c':r(2)**6,'pp7-3d':c(5)**3*r(5)**2,
+ 'pp7-4a':3/r(3),'pp7-4b':4/r(2),'pp7-4c':10/r(5),'pp7-4d':1/r(7),
+ 'pp7-7a':8*r(3)+r(27),'pp7-7b':7*r(5)-r(125),'pp7-7c':r(48)+r(12),'pp7-7d':r(75)-r(300),
+ 'pp7-8a':(2*r(3))**3,'pp7-8b':(3*r(2))**3,'pp7-8c':r(5)**3,'pp7-8d':(r(6)/2)**3,
+ 'pp7-9a':2/r(5),'pp7-9b':3/(2*r(2)),'pp7-9c':4/(3*r(2)),'pp7-9d':5*r(2)/r(10),
+ 'pp7-10a':2/r(8),'pp7-10b':3/r(12),'pp7-10c':6/r(18),'pp7-10d':r(8)/2,
+ 'pp7-11a':r(72)+r(50)-r(32),'pp7-11b':r(20)+r(45)-r(500),'pp7-11c':r(18)+r(8)-r(2),'pp7-11d':r(27)-r(12)+r(3),
+ 'pp7-13a':c(r(2)*r(8)*2),'pp7-13b':c(2*r(12)*3*r(6)*r(18)),'pp7-13c':c(r(2)*r(32)*8),'pp7-13d':c(r(5)*r(20)*100),
+ // Powtórzenie
+ 'rp7-1a':r(.16),'rp7-1b':r(1+11/25),'rp7-1c':r(64)+c(64),'rp7-1d':c(27*64*125),
+ 'rp7-2a':r(3)*r(27),'rp7-2b':c(.6)*c(.36),'rp7-2c':r(.4)*r(10),'rp7-2d':r(4/5)*r(.6)*r(12),
+ 'rp7-3a':r(28)/r(63),'rp7-3b':c(135)/c(5),'rp7-3c':c(81)/c(192),'rp7-3d':r(75)/r(3),
+ 'rp7-4a':r(108),'rp7-4b':r(45),'rp7-4c':c(48),'rp7-4d':c(128),
+ 'rp7-6a':r(131**2),'rp7-6b':r(19*2*19*2),'rp7-6c':r(3)*r(6)*r(2),'rp7-6d':r(.09*400),
+ 'rp7-7a':2*r(3),'rp7-7b':5*r(2),'rp7-7c':3*c(3),'rp7-7d':10*c(3),
+ 'rp7-8a':6/r(2),'rp7-8b':3/(2*r(3)),'rp7-8c':6/(5*r(3)),'rp7-8d':r(6)/r(3),
+ 'rp7-9a':r(3)*r(27),'rp7-9b':2*r(6)*6*r(2),'rp7-9c':3*r(15)*2*r(10),'rp7-9d':2*(3*r(2)+r(2)),
+ 'rp7-12a':r(50)+r(18),'rp7-12b':2*r(2)/r(8),'rp7-12c':3*r(6)/r(3),'rp7-12d':r(20)+r(45)-r(500),
+ 'rp7-13a':r(18)/r(2)*1.4,'rp7-13b':r(50)/r(2)*1.4,'rp7-13c':(r(8)+r(200))/r(2)*1.4,'rp7-13d':r(32)/r(2)*1.4,
+ 'rp7-15a':(2*r(7))**2+c(729),'rp7-15b':(3*r(2))**2-c(-8),'rp7-15c':c(3)**3+r((-4)**2),'rp7-15d':r(32)*r(2)-c(5**3),
+};
+for(const [P,u] of [[50,'cm'],[200,'dm'],[32,'m'],[8,'m']]){const s=r(P/2);V[`rp7-16${'abcd'['50 200 32 8'.split(' ').indexOf(String(P))]}`]=2*(s+2*s);}
+const cnt=(a,b,rat)=>{let n=0;for(let k=0;a-b*k>=0;k++){const v=a-b*k;if(!rat||Number.isInteger(r(v)))n++;}return n;};
+Object.assign(V,{'rp7-17a':cnt(81,3,1),'rp7-17b':cnt(81,3,0),'rp7-17c':cnt(100,4,1),'rp7-17d':cnt(64,5,1)});
+// Egzamin: zadania z jedną liczbą w odpowiedzi.
+Object.assign(V,{'pr-8176':(r(100)-r(36))/c(-8),'pr-3742':r(1.5129),'pr-5367':r(3)*(r(27)-r(12)),'pr-4593':c(81*64),'pr-5871':21*r(15)/(r(12)+5*r(3))});
+for(const [id,v] of Object.entries(V))only(id,v);
+// Szacowanie: odpowiedź „a i a+1”, liczba leży między nimi.
+const between=(id,x)=>{const [a,b]=key(id).split(' i ').map(s=>+s.replace('−','-'));assert(b===a+1&&a<x&&x<b,id);assert.equal(Q[id].answers.filter(s=>{const [p,q]=s.split(' i ').map(t=>+t.replace('−','-'));return p<x&&x<q&&q===p+1;}).length,1,id);};
+for(const [id,x] of [['tr7-9a',c(20)],['tr7-9b',c(100)],['tr7-9c',c(300)],['tr7-9d',c(-30)],['rp7-5a',-r(15)],['rp7-5b',r(162)],['rp7-5c',c(-75)],['rp7-5d',c(245)],['pr-7929',2*r(3)*r(10)/r(6)]])between(id,x);
+// Wyłączanie: przed pierwiastkiem jest wszystko, co się da (pod pierwiastkiem brak sześcianu / kwadratu > 1).
+const inner=(id,deg)=>+key(id).match(deg===3?/root-index">3<\/sup><span>−?(\d+)</:/class="sqrt"><span>(\d+)</)[1];
+for(const id of ['ds7-8a','ds7-8b','ds7-8c','ds7-8d','ds7-9a','ds7-9b','ds7-9c','ds7-9d','ds7-10a','ds7-10b','ds7-10c','ds7-10d','ds7-11c','ds7-11d','rp7-4c','rp7-4d']){const n=inner(id,3);for(let d=2;d<10;d++)assert(n%(d**3),id);}
+for(const id of ['pp7-7a','pp7-7b','pp7-7c','pp7-7d','pp7-11a','pp7-11b','pp7-11c','pp7-11d','rp7-4a','rp7-4b','rp7-12a','rp7-12d']){const n=inner(id,2);for(let d=2;d<10;d++)assert(n%(d*d),id);}
+// Wynik jako pierwiastek sześcienny z liczby naturalnej; włączanie: jeden pierwiastek bez liczby przed nim.
+for(const l of 'abcd'){assert.match(key(`ds7-12${l}`),/^<span class="sqrt"><sup class="root-index">3<\/sup><span>\d+<\/span><\/span>$/);assert.match(key(`ds7-7${l}`),/^<span class="sqrt">/);}
+for(const id of ['rp7-7a','rp7-7b','rp7-7c','rp7-7d'])assert.match(key(id),/^<span class="sqrt">/);
+for(const [id,v] of [['rp7-7a',2*r(3)],['rp7-7b',5*r(2)],['rp7-7c',3*c(3)],['rp7-7d',10*c(3)]])assert(close(ev(key(id)),v),id);
+// Usuwanie niewymierności: w mianowniku odpowiedzi nie ma pierwiastka.
+for(const id of Object.keys(Q).filter(id=>/^(pp7-4|pp7-9|rp7-8)/.test(id)))assert(!/<span class="frac"><span>(?:(?!<\/span><span>).)*<\/span><span>[^<]*<span class="sqrt"/.test(key(id))&&!/frac"><span>.*<\/span><span><span class="sqrt"/.test(key(id)),id);
+// Przybliżenia z √2 ≈ 1,41, zaokrąglone do części dziesiętnych.
+for(const [id,x] of [['pp7-12a',4],['pp7-12b',1.5],['pp7-12c',5],['pp7-12d',2]])only(id,Math.round(x*1.41*10+1e-9)/10);
+// Prawda/fałsz.
+const pf=(a,b)=>['PP','PF','FP','FF'].indexOf((a?'P':'F')+(b?'P':'F'));
+const A=id=>Q[id].correct;
+assert.equal(A('pp7-6a'),pf(close(r(7)**2,7),close(c(27),9)));
+assert.equal(A('pp7-6b'),pf(close(2*r(7),r(14)),close(c(9)**3,9)));
+assert.equal(A('pp7-6c'),pf(close(c(8**3),8),close(r(100),10)));
+assert.equal(A('pp7-6d'),pf(close(r(9),r(3)+r(6)),close(c(-8)*c(-8),-4)));
+// Wzory na potęgi.
+assert.deepEqual(['pp7-5a','pp7-5b','pp7-5c','pp7-5d'].map(A),[0,2,1,3]);assert(12**4*12**3===12**7&&(2**8)**5===2**40&&8**25/8**23===64&&2**5+2**3!==2**8);
+// Wymierne i niewymierne.
+const isRat=v=>{for(let d=1;d<=1000;d++)if(Math.abs(v*d-Math.round(v*d))<1e-7)return true;return false;};
+for(const l of 'abd'){const q=Q[`rp7-10${l}`];assert.deepEqual(q.answers.filter(a=>!isRat(ev(a))),[key(q.id)],q.id);}
+{const q=Q['rp7-10c'];assert.deepEqual(q.answers.filter(a=>isRat(ev(a))),[key(q.id)]);}
+// Porównywanie i porządkowanie.
+for(const [l,best] of [['a',Math.max],['b',Math.min],['c',Math.max],['d',Math.min]]){const v=Q[`rp7-11${l}`].answers.map(ev);assert.equal(v.indexOf(best(...v)),A(`rp7-11${l}`),l);}
+for(const l of 'abcd'){const q=Q[`rp7-14${l}`];const ok=a=>{const v=a.split(/, (?=[−\d<])/).map(ev);return v.length===3&&v[0]<v[1]&&v[1]<v[2];};assert.deepEqual(q.answers.filter(ok),[key(q.id)],q.id);}
+// Egzamin: zamknięte zadania z kilkoma liczbami.
+const AC=(ab,cd)=>['AC','AD','BC','BD'].indexOf(ab+cd);
+assert.equal(A('pr-6988'),AC(r(81)-r(49)===2?'A':'B',r(144)+r(25)===13?'C':'D'));
+{const w=r(100-64)-2,x=12-r(64+36),y=r(25-16)-3,z=7-r(9+16);assert.equal(A('pr-8048'),[w,x,y,z].indexOf(0));}
+assert.equal(A('pr-6492'),[3,4,7,8].findIndex(a=>a<r(60)&&r(60)<a+1));
+assert.equal(A('pr-7499'),AC(close(r(6.25),2.5)?'A':'B',close(c(.064),.4)?'C':'D'));
+assert.equal(A('pr-5523'),AC(close(r(1+25/144),1+5/12)?'A':'B',close(c(3+3/8),1.5)?'C':'D'));
+assert.equal(A('pr-5624'),[5-r(10)>1,5-r(10)>0&&5-r(10)<1,5-r(10)<-8,5-r(10)<0&&5-r(10)>-8].indexOf(true));
+{const g=r(120),h=8+r(17),k=9+r(3);assert.equal(key('pr-7338').replace(/<[^>]+>/g,''),`Tylko ${[['g',g],['h',h],['k',k]].filter(([,v])=>v<11).map(([n])=>n).join(' i ')}.`);}
+assert.equal(A('pr-4379'),pf(close(r(20),2*r(5)),close(r(500),10*r(5))));
+assert.equal(A('pr-3680'),pf(r(27*48*27*48)===1296,r(729)*48===r(2304)*27));
+assert.equal(A('pr-5869'),AC(9*r(2)*3*r(2)>53.99&&9*r(2)*3*r(2)<54.01?'B':'A',close(9*r(2)/(3*r(2)),3)?'D':'C'));
+assert.equal(A('pr-5391'),AC(close(3*r(2)-4+2,3*r(2)-2)?'B':'A',close(2*(3*r(2)-4),6*r(2)-8)?'D':'C'));
+assert.equal(A('pr-5419'),AC(r(125)-1<10?'A':'B',4*r(6)-10<0?'C':'D'));
+assert.equal(A('pr-7361'),AC(count(r(110),r(300))===7?'A':'B',count(c(10),c(127))===4?'C':'D'));
+{const K=1/9*r(1/16)-1/16*r(1/9),L=9*r(16)-16*r(9);assert.equal(A('pr-7765'),pf(K<0,L>K));}
+{const a=(-2)**2,b=r(9+16),cc=(3-5)**2/2,d=r(25/4);assert.deepEqual([b>cc,cc*2===a,d*2===b,cc>d].map(t=>!t),[false,false,false,true]);assert.equal(A('pr-7318'),3);}
+assert.equal(key('pr-5259'),['I','II','III','IV'].filter((n,i)=>[4+r(35),6+r(17),17-r(48),15-r(26)][i]<10).join(' i '));
+assert.equal(A('pr-7601'),AC(2*r(3)>4?'A':'B',r(2)+2<4?'C':'D'));
+console.log('PASS: grade 7 cube roots, cube root operations, powers and roots, review, root exam (grades 7 and 8) — all keys computed');
 }

@@ -651,3 +651,343 @@ export const rootPropertyQuestions7 = [
  q('wp7-16c',simp(R(`${p(3,3)} · ${p(11,2)}`)), [k(3,33),k(99,3),k(11,3),k(33,3)],3,`3³ = 3² · 3, więc ${R(`${p(3,2)} · ${p(11,2)} · 3`)} = 3 · 11 · ${R(3)} = <b>${k(33,3)}</b>.`),
  q('wp7-16d',simp(R(`${p(2,5)} · ${p(7,2)}`)), [k(14,2),k(28,2),k(56,2),k(7,10)],1,`2⁵ = 2⁴ · 2 = (2²)² · 2, więc przed pierwiastek wychodzi 2² = 4. Do tego ${R(p(7,2))} = 7: 4 · 7 · ${R(2)} = <b>${k(28,2)}</b>.`),
 ];
+
+// Klasa 7, dział „Pierwiastki”: pierwiastek trzeciego stopnia (temat III.4). Zadania od najłatwiejszych do najtrudniejszych (ordered).
+const C = (x) => `<span class="sqrt"><sup class="root-index">3</sup><span>${x}</span></span>`;
+const kc = (c, n) => `${c}${C(n)}`;
+const NONE = 'nie istnieje';
+const CUBE = 'Pierwiastek sześcienny z liczby <i>a</i> to liczba, która podniesiona do sześcianu daje <i>a</i>.';
+const between3 = (x) => `Między którymi kolejnymi liczbami całkowitymi leży na osi liczbowej liczba <b>${x}</b>?`;
+const eqx = (e) => `Jaką liczbę zastąpiono literą <i>x</i>? <b>${e}</b>`;
+const howMany3 = (a, b) => `Ile jest liczb naturalnych <i>k</i> spełniających warunek <b>${C(a)} &lt; <i>k</i> &lt; ${C(b)}</b>?`;
+
+export const cubeRootQuestions7 = [
+ // Pierwiastki z sześcianów liczb naturalnych
+ q('tr7-1a',calc(C(64)), ['8','16','4','32'],2,`4³ = 4 · 4 · 4 = 64, więc ${C(64)} = <b>4</b>. 8 to ${R(64)} — pierwiastek kwadratowy, a nie sześcienny.`),
+ q('tr7-1b',calc(C(125)), ['5','25','15','11'],0,`5³ = 5 · 5 · 5 = 125, więc ${C(125)} = <b>5</b>. ${CUBE}`),
+ q('tr7-1c',calc(C(1000)), ['100','10','333','31'],1,`10³ = 1000, więc ${C(1000)} = <b>10</b>. 333 to 1000 : 3 — pierwiastek to nie dzielenie przez 3.`),
+ q('tr7-1d',calc(C(343)), ['49','17','114','7'],3,`7³ = 7 · 7 · 7 = 49 · 7 = 343, więc ${C(343)} = <b>7</b>.`),
+ // Pierwiastki z liczb ujemnych
+ q('tr7-2a',calc(C('−8')), ['−2','2',NONE,'−4'],0,`(−2)³ = (−2) · (−2) · (−2) = −8, więc ${C('−8')} = <b>−2</b>. Pierwiastek sześcienny z liczby ujemnej istnieje (inaczej niż kwadratowy).`),
+ q('tr7-2b',calc(C('−27')), ['3','−9','−3',NONE],2,`(−3)³ = −27, więc ${C('−27')} = <b>−3</b>. Sześcian liczby ujemnej jest ujemny, dlatego taki pierwiastek istnieje.`),
+ q('tr7-2c',calc(C('−1')), [NONE,'−1','1','0'],1,`(−1)³ = −1, więc ${C('−1')} = <b>−1</b>. 1³ = 1, a nie −1.`),
+ q('tr7-2d',calc(C('−216')), ['−72',NONE,'6','−6'],3,`(−6)³ = −216, więc ${C('−216')} = <b>−6</b>. −72 to −216 : 3.`),
+ // Klocki i krawędź sześcianu
+ q('tr7-3a','Sześcian zbudowano z <b>64</b> jednakowych sześciennych klocków. Ile klocków leży wzdłuż jednej krawędzi tego sześcianu?', ['16','8','4','32'],2,`Szukamy liczby, której sześcian to 64: 4 · 4 · 4 = 64. Wzdłuż krawędzi leżą <b>4</b> klocki. 16 to liczba klocków w jednej warstwie.`),
+ q('tr7-3b','Sześcian ma objętość <b>1000 cm³</b>. Jaką długość ma jego krawędź?', ['100 cm','250 cm','30 cm','10 cm'],3,`Objętość sześcianu to <i>a</i>³, więc <i>a</i> = ${C(1000)} = <b>10 cm</b>.`),
+ q('tr7-3c','Kostka do gry w kształcie sześcianu ma objętość <b>8 cm³</b>. Jak wysoka jest wieża z <b>10</b> takich kostek ustawionych jedna na drugiej?', ['20 cm','80 cm','40 cm','2 cm'],0,`Krawędź kostki: ${C(8)} = 2 cm. Wieża z 10 kostek ma 10 · 2 = <b>20 cm</b>. 80 cm to błąd: 8 cm³ to objętość, a nie wysokość.`),
+ q('tr7-3d','Z trzech sześciennych klocków o objętościach <b>1000 cm³</b>, <b>512 cm³</b> i <b>216 cm³</b> zbudowano wieżę, stawiając je jeden na drugim. Jaką wysokość ma ta wieża?', ['12 cm','24 cm','1728 cm','48 cm'],1,`Krawędzie: ${C(1000)} = 10 cm, ${C(512)} = 8 cm, ${C(216)} = 6 cm. Wysokość: 10 + 8 + 6 = <b>24 cm</b>. 12 cm to ${C(1728)} — pierwiastek z sumy objętości, a nie suma krawędzi.`),
+ // Ułamki dziesiętne
+ q('tr7-4a',calc(C('0,008')), ['0,02','0,4','0,002','0,2'],3,`0,2 · 0,2 · 0,2 = 0,008 (3 miejsca po przecinku), więc ${C('0,008')} = <b>0,2</b>.`),
+ q('tr7-4b',calc(C('0,027')), ['0,3','0,03','0,9','0,009'],0,`0,3³ = 0,027, więc ${C('0,027')} = <b>0,3</b>. 0,03³ = 0,000027 — za mało.`),
+ q('tr7-4c',calc(C('−0,064')), ['0,4','−0,04','−0,4',NONE],2,`(−0,4)³ = −0,064, więc ${C('−0,064')} = <b>−0,4</b>.`),
+ q('tr7-4d',calc(C('0,001')), ['0,01','0,1','0,001','0,0001'],1,`0,1 · 0,1 · 0,1 = 0,001, więc ${C('0,001')} = <b>0,1</b>.`),
+ // Ułamki zwykłe
+ q('tr7-5a',calc(C(f(8,27))), [f(8,9),f(2,3),f(4,9),f(2,9)],1,`Pierwiastkujemy osobno licznik i mianownik: ${f(C(8),C(27))} = <b>${f(2,3)}</b>. ${f(2,9)} to błąd — mianownik też trzeba spierwiastkować.`),
+ q('tr7-5b',calc(C(f(1,125))), [f(1,25),f(1,15),f(1,50),f(1,5)],3,`${f(C(1),C(125))} = <b>${f(1,5)}</b>, bo (${f(1,5)})³ = ${f(1,125)}.`),
+ q('tr7-5c',calc(C(`−${f(64,125)}`)), [`−${f(4,25)}`,f(4,5),`−${f(4,5)}`,`−${f(8,25)}`],2,`(−${f(4,5)})³ = −${f(64,125)}, więc wynik to <b>−${f(4,5)}</b>.`),
+ q('tr7-5d',calc(C(f(27,1000))), [f(3,10),f(3,100),f(9,100),f(27,10)],0,`${f(C(27),C(1000))} = <b>${f(3,10)}</b>.`),
+ // (∛a)³ i ∛(a³)
+ q('tr7-6a',calc(p(`(${C(17)})`,3)), ['51','4913','17',C(51)],2,`Pierwiastek sześcienny i podniesienie do sześcianu znoszą się: (${C('<i>a</i>')})³ = <i>a</i>. Wynik: <b>17</b>.`),
+ q('tr7-6b',calc(C(p('(−4)',3))), ['−4','4','−64',NONE],0,`${C('<i>a</i>³')} = <i>a</i> dla każdej liczby, także ujemnej: wynik to <b>−4</b>.`),
+ q('tr7-6c',calc(p(`(${C('−343')})`,3)), ['343','−343','−7','7'],1,`(${C('<i>a</i>')})³ = <i>a</i>, więc wynik to <b>−343</b>. −7 to sam pierwiastek, bez podnoszenia do sześcianu.`),
+ q('tr7-6d',calc(C('12 · 12 · 12')), ['1728','4','36','12'],3,`12 · 12 · 12 = 12³, a ${C('12³')} = <b>12</b>. 4 to 12 : 3.`),
+ // Dodawanie i odejmowanie pierwiastków
+ q('tr7-7a',calc(`${C(125)} + ${C(8)}`), ['133',C(133),'3','7'],3,`${C(125)} = 5 i ${C(8)} = 2, więc 5 + 2 = <b>7</b>.`),
+ q('tr7-7b',calc(`${C('−1000')} + ${C(27)}`), ['13','−13','−7','7'],2,`${C('−1000')} = −10 i ${C(27)} = 3, więc −10 + 3 = <b>−7</b>.`),
+ q('tr7-7c',calc(`${C(512)} − ${C('−216')}`), ['14','2','−2','−14'],0,`${C(512)} = 8 i ${C('−216')} = −6, więc 8 − (−6) = 8 + 6 = <b>14</b>.`),
+ q('tr7-7d',calc(`${C(216)} + ${C(p('(−4)',3))}`), ['10','2',C(152),'−2'],1,`${C(216)} = 6 i ${C(p('(−4)',3))} = −4, więc 6 + (−4) = <b>2</b>.`),
+ // Liczby mieszane
+ q('tr7-8a',calc(C(m(3,3,8))), [m(1,1,2),m(1,1,8),m(3,1,2),m(1,3,8)],0,`Zamieniamy na ułamek niewłaściwy: ${m(3,3,8)} = ${f(27,8)}. ${f(C(27),C(8))} = ${f(3,2)} = <b>${m(1,1,2)}</b>.`),
+ q('tr7-8b',calc(C(m(2,10,27))), [m(1,2,3),m(1,1,3),m(2,1,3),f(4,9)],1,`${m(2,10,27)} = ${f(64,27)}, a ${f(C(64),C(27))} = ${f(4,3)} = <b>${m(1,1,3)}</b>.`),
+ q('tr7-8c',calc(C(m(1,61,64))), [m(1,1,8),m(1,1,2),f(5,8),m(1,1,4)],3,`${m(1,61,64)} = ${f(125,64)}, a ${f(C(125),C(64))} = ${f(5,4)} = <b>${m(1,1,4)}</b>.`),
+ q('tr7-8d',calc(C(`−${m(4,17,27)}`)), [`−${m(1,1,3)}`,m(1,2,3),`−${m(1,2,3)}`,NONE],2,`${m(4,17,27)} = ${f(125,27)}, więc ${C(`−${f(125,27)}`)} = −${f(5,3)} = <b>−${m(1,2,3)}</b>.`),
+ // Szacowanie
+ q('tr7-9a',between3(C(20)), ['4 i 5','2 i 3','6 i 7','3 i 4'],1,`2³ = 8 i 3³ = 27, a 8 &lt; 20 &lt; 27, więc ${C(20)} leży między <b>2 i 3</b>. 4 i 5 to oszacowanie ${R(20)}.`),
+ q('tr7-9b',between3(C(100)), ['9 i 10','3 i 4','33 i 34','4 i 5'],3,`4³ = 64 i 5³ = 125, a 64 &lt; 100 &lt; 125, więc ${C(100)} leży między <b>4 i 5</b>.`),
+ q('tr7-9c',between3(C(300)), ['6 i 7','17 i 18','5 i 6','7 i 8'],0,`6³ = 216 i 7³ = 343, a 216 &lt; 300 &lt; 343, więc ${C(300)} leży między <b>6 i 7</b>.`),
+ q('tr7-9d',between3(C('−30')), ['3 i 4','−3 i −2','−4 i −3','−5 i −4'],2,`(−3)³ = −27 i (−4)³ = −64, a −64 &lt; −30 &lt; −27, więc ${C('−30')} leży między <b>−4 i −3</b>.`),
+ // Pierwiastki kwadratowe i sześcienne razem
+ q('tr7-10a',calc(`${R(64)} − ${C(64)}`), ['0','4','12','−4'],1,`${R(64)} = 8 (bo 8² = 64), a ${C(64)} = 4 (bo 4³ = 64). 8 − 4 = <b>4</b>.`),
+ q('tr7-10b',calc(`${C('−0,001')} + ${R('6,25')}`), ['2,6','−2,4','2,4','0,15'],2,`${C('−0,001')} = −0,1 i ${R('6,25')} = 2,5. −0,1 + 2,5 = <b>2,4</b>.`),
+ q('tr7-10c',calc(`−${R(144)} − ${C('−512')}`), ['−20','4','20','−4'],3,`${R(144)} = 12 i ${C('−512')} = −8. −12 − (−8) = −12 + 8 = <b>−4</b>.`),
+ q('tr7-10d',calc(`${C('−0,008')} − ${C('−8')}`), ['1,8','−2,2','2,2','−1,8'],0,`${C('−0,008')} = −0,2 i ${C('−8')} = −2. −0,2 − (−2) = −0,2 + 2 = <b>1,8</b>.`),
+ // Jaką liczbę zastąpiono literą x?
+ q('tr7-11a',eqx(`${C('<i>x</i>')} = −5`), ['125','−125','−15','nie ma takiej liczby'],1,`<i>x</i> = (−5)³ = <b>−125</b>. Pierwiastek sześcienny może być ujemny.`),
+ q('tr7-11b',eqx(`${C('<i>x</i> + 4')} = 1`), ['−3','1','5','−4'],0,`Liczba pod pierwiastkiem to 1³ = 1, więc <i>x</i> + 4 = 1 i <i>x</i> = <b>−3</b>.`),
+ q('tr7-11c',eqx(`${C('5<i>x</i>')} = 5`), ['1','5','125','25'],3,`5<i>x</i> = 5³ = 125, więc <i>x</i> = 125 : 5 = <b>25</b>.`),
+ q('tr7-11d',eqx(`${C('<i>x</i>')} = 0,3`), ['0,9','0,09','0,027','0,0027'],2,`<i>x</i> = 0,3³ = 0,3 · 0,3 · 0,3 = <b>0,027</b>.`),
+ // Ile liczb naturalnych między pierwiastkami?
+ q('tr7-12a',howMany3(10,127), ['2','3','4','5'],1,`2³ = 8 &lt; 10 &lt; 27 = 3³ oraz 5³ = 125 &lt; 127 &lt; 216 = 6³. Warunek spełniają <i>k</i> = 3, 4, 5 — są <b>3</b> takie liczby.`),
+ q('tr7-12b',howMany3(2,200), ['2','3','4','5'],2,`${C(2)} jest między 1 a 2, a ${C(200)} między 5 a 6 (125 &lt; 200 &lt; 216). Warunek spełniają <i>k</i> = 2, 3, 4, 5 — są <b>4</b> takie liczby.`),
+ q('tr7-12c',howMany3(30,600), ['2','3','4','5'],3,`${C(30)} jest między 3 a 4 (27 &lt; 30), a ${C(600)} między 8 a 9 (512 &lt; 600 &lt; 729). Warunek spełniają <i>k</i> = 4, 5, 6, 7, 8 — jest ich <b>5</b>.`),
+ q('tr7-12d',howMany3(20,100), ['2','3','4','5'],0,`${C(20)} jest między 2 a 3, a ${C(100)} między 4 a 5. Warunek spełniają <i>k</i> = 3 i 4 — są <b>2</b> takie liczby.`),
+ // Najpierw działania pod pierwiastkiem
+ q('tr7-13a',calc(C(`${p(3,3)} + ${p(4,3)} + ${p(5,3)}`)), ['12','6','216','60'],1,`Najpierw liczymy pod pierwiastkiem: 27 + 64 + 125 = 216, a ${C(216)} = <b>6</b>. 12 = 3 + 4 + 5 — pierwiastek z sumy to nie suma.`),
+ q('tr7-13b',calc(C(`${p(14,2)} − ${p(13,2)}`)), ['3','1','27','9'],0,`196 − 169 = 27, a ${C(27)} = <b>3</b>.`),
+ q('tr7-13c',calc(C(`${p(6,3)} + ${p(3,3)} + ${p(10,2)}`)), ['19','343','13','7'],3,`216 + 27 + 100 = 343, a ${C(343)} = <b>7</b>.`),
+ q('tr7-13d',calc(C(`4 + ${C(64)}`)), [C(68),'8','2','4'],2,`${C(64)} = 4, więc pod pierwiastkiem jest 4 + 4 = 8, a ${C(8)} = <b>2</b>.`),
+ // Zadania tekstowe
+ q('tr7-14a','Prostopadłościan o wymiarach <b>4 cm × 8 cm × 16 cm</b> ma taką samą objętość jak pewien sześcian. Jaką długość ma krawędź tego sześcianu?', ['512 cm','16 cm','28 cm','8 cm'],3,`Objętość: 4 · 8 · 16 = 512 cm³. Krawędź sześcianu: ${C(512)} = <b>8 cm</b>.`),
+ q('tr7-14b','Sześcienny klocek o objętości <b>8000 cm³</b> pocięto na <b>64</b> jednakowe małe sześciany. Jaką długość ma krawędź małego sześcianu?', ['5 cm','125 cm','2,5 cm','10 cm'],0,`Krawędź klocka: ${C(8000)} = 20 cm. Wzdłuż krawędzi leży ${C(64)} = 4 małe sześciany, więc każdy ma 20 : 4 = <b>5 cm</b>. 125 cm to 8000 : 64 — to objętość małego sześcianu (125 cm³).`),
+ q('tr7-14c','Do sześciennego pudełka o objętości <b>125 cm³</b> włożono trzy sześcienne klocki ustawione jeden na drugim. Ich krawędzie mają 3 cm, 2 cm i 1 cm. O ile ta wieża jest wyższa od pudełka?', ['6 cm','11 cm','1 cm','89 cm'],2,`Pudełko ma krawędź ${C(125)} = 5 cm, a wieża 3 + 2 + 1 = 6 cm. Wieża jest wyższa o <b>1 cm</b>.`),
+ q('tr7-14d','Prostopadłościenny klocek można pociąć na trzy sześciany o objętości <b>64 dm³</b> każdy. Jaką długość ma najdłuższa krawędź tego klocka?', ['192 dm','12 dm','4 dm','8 dm'],1,`Krawędź sześcianu: ${C(64)} = 4 dm. Trzy sześciany ustawione w rzędzie dają klocek 4 dm × 4 dm × 12 dm. Najdłuższa krawędź: <b>12 dm</b>.`),
+];
+
+// Klasa 7, dział „Pierwiastki”: działania na pierwiastkach sześciennych (temat III.5). Zadania od najłatwiejszych do najtrudniejszych (ordered).
+const into3 = (e) => `Włącz liczbę pod znak pierwiastka: <b>${e}</b>`;
+const out3 = (n) => `Wyłącz czynnik przed znak pierwiastka: <b>${C(n)}</b>`;
+const asRoot = (e) => `Oblicz i zapisz wynik w postaci pierwiastka sześciennego z liczby naturalnej: <b>${e}</b>`;
+const APPROX5 = (e) => `Wiedząc, że ${C(5)} ≈ 1,71, oblicz przybliżoną wartość liczby <b>${e}</b>.`;
+const box3 = (x, y, z) => `Prostopadłościan o wymiarach <b>${x} × ${y} × ${z}</b> ma taką samą objętość jak pewien sześcian. Jaką długość ma krawędź tego sześcianu?`;
+const MUL3 = `Pierwiastek z iloczynu to iloczyn pierwiastków: ${C('<i>a</i> · <i>b</i>')} = ${C('<i>a</i>')} · ${C('<i>b</i>')}.`;
+
+export const cubeRootOpsQuestions7 = [
+ // Pierwiastek z iloczynu sześcianów
+ q('ds7-1a',calc(C('8 · 125')), ['10','1000',C(133),'40'],0,`${C(8)} · ${C(125)} = 2 · 5 = <b>10</b>. ${MUL3}`),
+ q('ds7-1b',calc(C('(−27) · 125')), ['−45','15','−15',NONE],2,`${C('−27')} · ${C(125)} = −3 · 5 = <b>−15</b>.`),
+ q('ds7-1c',calc(C('64 · 0,008')), ['8','0,08','2,4','0,8'],3,`${C(64)} · ${C('0,008')} = 4 · 0,2 = <b>0,8</b>.`),
+ q('ds7-1d',calc(C('(−8) · 64')), ['8','−8','−16','−512'],1,`${C('−8')} · ${C(64)} = −2 · 4 = <b>−8</b>. −512 to iloczyn pod pierwiastkiem — trzeba z niego jeszcze wyciągnąć pierwiastek.`),
+ // Pierwiastek z ilorazu
+ q('ds7-2a',calc(C(`−${f(125,512)}`)), [`−${f(5,8)}`,f(5,8),`−${f(5,16)}`,NONE],0,`${C('−125')} : ${C(512)} = −5 : 8 = <b>−${f(5,8)}</b>.`),
+ q('ds7-2b',calc(C('1000 : 216')), [m(1,1,3),f(5,18),'6',m(1,2,3)],3,`${C(1000)} : ${C(216)} = 10 : 6 = ${f(5,3)} = <b>${m(1,2,3)}</b>.`),
+ q('ds7-2c',calc(C(f(343,512))), [f(7,16),f(7,8),f(49,64),f(3,4)],1,`${f(C(343),C(512))} = <b>${f(7,8)}</b>.`),
+ q('ds7-2d',calc(C(f(27,'−64'))), [f(3,4),f(9,16),`−${f(3,4)}`,NONE],2,`${f(C(27),C('−64'))} = ${f(3,'−4')} = <b>−${f(3,4)}</b>.`),
+ // Pierwiastek z sumy to nie suma pierwiastków
+ q('ds7-3a',calc(C('216 + 125 + 1 + 1')), ['13','7','11','343'],1,`Najpierw dodajemy pod pierwiastkiem: 343, a ${C(343)} = <b>7</b>. 13 = 6 + 5 + 1 + 1 — pierwiastków z sumy nie liczy się osobno.`),
+ q('ds7-3b',calc(C('1000 − 488')), ['8','2',C(488),'512'],0,`1000 − 488 = 512, a ${C(512)} = <b>8</b>.`),
+ q('ds7-3c',calc(C('64 + 61')), ['125','25','4','5'],3,`64 + 61 = 125, a ${C(125)} = <b>5</b>.`),
+ q('ds7-3d',calc(C('27 + 37')), ['10','64','4','8'],2,`27 + 37 = 64, a ${C(64)} = <b>4</b>. 8 to ${R(64)}.`),
+ // Iloczyn pierwiastków
+ q('ds7-4a',calc(`${C(2)} · ${C(4)}`), [C(6),'8','4','2'],3,`Iloczyn pierwiastków to pierwiastek z iloczynu: ${C('2 · 4')} = ${C(8)} = <b>2</b>.`),
+ q('ds7-4b',calc(`${C(25)} · ${C(5)}`), ['5','25',C(30),'125'],0,`${C('25 · 5')} = ${C(125)} = <b>5</b>.`),
+ q('ds7-4c',calc(`${C(3)} · ${C(9)}`), ['27','9','3',C(12)],2,`${C('3 · 9')} = ${C(27)} = <b>3</b>.`),
+ q('ds7-4d',calc(`${C(16)} · ${C(32)}`), ['512','8',C(48),'16'],1,`${C('16 · 32')} = ${C(512)} = <b>8</b>.`),
+ // Iloczyny z ułamkami dziesiętnymi
+ q('ds7-5a',calc(`${C('−6,4')} · ${C(10)}`), ['4','−8','−4',NONE],2,`${C('−6,4 · 10')} = ${C('−64')} = <b>−4</b>.`),
+ q('ds7-5b',calc(`${C(2)} · ${C('0,032')}`), ['0,4','0,064','4','0,04'],0,`${C('2 · 0,032')} = ${C('0,064')} = <b>0,4</b>.`),
+ q('ds7-5c',calc(`${C(320)} · ${C('0,2')}`), ['64','8','16','4'],3,`${C('320 · 0,2')} = ${C(64)} = <b>4</b>.`),
+ q('ds7-5d',calc(`${C('0,6')} · ${C('0,36')}`), ['0,216','0,6','0,06','6'],1,`${C('0,6 · 0,36')} = ${C('0,216')} = <b>0,6</b>, bo 0,6³ = 0,216.`),
+ // Iloraz pierwiastków
+ q('ds7-6a',calc(f(C(54),C('−2'))), ['3','−27','−3',NONE],2,`${C('54 : (−2)')} = ${C('−27')} = <b>−3</b>.`),
+ q('ds7-6b',calc(f(C(540),C(20))), ['3','27','9',C(520)],0,`${C('540 : 20')} = ${C(27)} = <b>3</b>.`),
+ q('ds7-6c',calc(f(C(640),C('−10'))), ['4','−64','8','−4'],3,`${C('640 : (−10)')} = ${C('−64')} = <b>−4</b>.`),
+ q('ds7-6d',calc(`${C(750)} : ${C(6)}`), ['125','5','25',C(744)],1,`${C('750 : 6')} = ${C(125)} = <b>5</b>.`),
+ // Włączanie liczby pod pierwiastek
+ q('ds7-7a',into3(kc(2,3)), [C(12),C(6),C(24),C(11)],2,`2 = ${C(8)}, więc 2${C(3)} = ${C('8 · 3')} = <b>${C(24)}</b>. Pod pierwiastek sześcienny liczba wchodzi jako swój sześcian — ${C(12)} to 2² · 3.`),
+ q('ds7-7b',into3(kc(3,4)), [C(36),C(108),C(12),C(31)],1,`3 = ${C(27)}, więc 3${C(4)} = ${C('27 · 4')} = <b>${C(108)}</b>. ${C(36)} to błąd: 3 podniesione do kwadratu zamiast do sześcianu.`),
+ q('ds7-7c',into3(kc(10,'−1,1')), [C('−11'),C('−110'),C(1100),C('−1100')],3,`10 = ${C(1000)}, więc 10${C('−1,1')} = ${C('1000 · (−1,1)')} = <b>${C('−1100')}</b>.`),
+ q('ds7-7d',into3(`0,5${C(56)}`), [C(7),C(28),C(14),C('3,5')],0,`0,5 = ${C('0,125')}, więc 0,5${C(56)} = ${C('0,125 · 56')} = <b>${C(7)}</b>.`),
+ // Wyłączanie czynnika przed pierwiastek
+ q('ds7-8a',out3(16), [kc(4,2),kc(2,2),kc(2,8),kc(8,2)],1,`16 = 8 · 2, a 8 to sześcian: ${C(16)} = ${C(8)} · ${C(2)} = <b>${kc(2,2)}</b>.`),
+ q('ds7-8b',out3(54), [kc(9,2),kc(2,6),kc(3,2),kc(27,2)],2,`54 = 27 · 2: ${C(54)} = ${C(27)} · ${C(2)} = <b>${kc(3,2)}</b>. Przed pierwiastek wychodzi ${C(27)} = 3, a nie 27.`),
+ q('ds7-8c',out3('−250'), [kc('−5',2),kc(5,2),kc('−2',5),kc('−25',2)],0,`−250 = (−125) · 2: ${C('−250')} = ${C('−125')} · ${C(2)} = <b>${kc('−5',2)}</b>.`),
+ q('ds7-8d',out3(375), [kc(3,5),kc(25,3),kc(15,3),kc(5,3)],3,`375 = 125 · 3: ${C(375)} = ${C(125)} · ${C(3)} = <b>${kc(5,3)}</b>.`),
+ // Wyłączanie — trudniejsze liczby
+ q('ds7-9a',out3('−9000'), [kc('−10',9),kc('−3',1000),kc(10,'−90'),kc('−30',10)],0,`−9000 = (−1000) · 9: ${C('−9000')} = <b>${kc('−10',9)}</b>.`),
+ q('ds7-9b',out3(459), [kc(9,17),kc(17,3),kc(3,51),kc(3,17)],3,`459 = 27 · 17: ${C(459)} = ${C(27)} · ${C(17)} = <b>${kc(3,17)}</b>.`),
+ q('ds7-9c',out3(800), [kc(20,2),kc(2,100),kc(4,50),kc(10,8)],1,`800 = 8 · 100: ${C(800)} = ${C(8)} · ${C(100)} = <b>${kc(2,100)}</b>. 10${C(8)} to 20, a nie ${C(800)}.`),
+ q('ds7-9d',out3('−243'), [kc(3,'−27'),kc('−9',3),kc('−3',9),kc('−27',9)],2,`−243 = (−27) · 9: ${C('−243')} = ${C('−27')} · ${C(9)} = <b>${kc('−3',9)}</b>.`),
+ // Dodawanie pierwiastków po wyłączeniu czynnika
+ q('ds7-10a',simp(`${C(16)} + ${C(54)}`), [C(70),kc(5,4),kc(6,2),kc(5,2)],3,`${C(16)} = 2${C(2)} i ${C(54)} = 3${C(2)}, więc 2${C(2)} + 3${C(2)} = <b>${kc(5,2)}</b>. ${C(70)} to błąd: pierwiastek z sumy to nie suma pierwiastków.`),
+ q('ds7-10b',simp(`${C(40)} + ${C('−135')}`), [`−${C(5)}`,C(5),C('−95'),kc(5,5)],0,`${C(40)} = 2${C(5)} i ${C('−135')} = −3${C(5)}, więc 2${C(5)} − 3${C(5)} = <b>−${C(5)}</b>.`),
+ q('ds7-10c',simp(`${C(16)} + ${C(128)}`), [C(144),kc(8,2),kc(6,2),kc(6,4)],2,`${C(16)} = 2${C(2)} i ${C(128)} = ${C('64 · 2')} = 4${C(2)}, więc wynik to <b>${kc(6,2)}</b>.`),
+ q('ds7-10d',simp(`7${C(4)} + 2${C('−4')}`), [kc(9,4),kc(5,4),`−${kc(5,4)}`,kc(5,8)],1,`${C('−4')} = −${C(4)}, więc 7${C(4)} − 2${C(4)} = <b>${kc(5,4)}</b>.`),
+ // Upraszczanie wyrażeń
+ q('ds7-11a',simp(`6${C(9)} − 2${C(9)} − 3`), [kc(1,9),`4${C(9)} − 3`,`4${C(6)}`,`8${C(9)} − 3`],1,`Odejmujemy tylko pierwiastki podobne: 6${C(9)} − 2${C(9)} = 4${C(9)}. Liczba 3 zostaje osobno: <b>4${C(9)} − 3</b>.`),
+ q('ds7-11b',simp(`${C(375)} − ${C(24)} − ${C('−8')}`), [`3${C(3)} − 2`,`7${C(3)} + 2`,kc(5,3),`3${C(3)} + 2`],3,`${C(375)} = 5${C(3)}, ${C(24)} = 2${C(3)}, ${C('−8')} = −2. 5${C(3)} − 2${C(3)} − (−2) = <b>3${C(3)} + 2</b>.`),
+ q('ds7-11c',simp(`${C('−80')} + ${C('−10')}`), [kc('−3',10),C('−90'),kc('−2',10),kc(3,10)],0,`${C('−80')} = ${C('−8 · 10')} = −2${C(10)}, więc −2${C(10)} − ${C(10)} = <b>${kc('−3',10)}</b>.`),
+ q('ds7-11d',simp(`${C(625)} − ${C(40)}`), [kc(7,5),C(585),kc(3,5),kc(3,25)],2,`${C(625)} = ${C('125 · 5')} = 5${C(5)} i ${C(40)} = 2${C(5)}. 5${C(5)} − 2${C(5)} = <b>${kc(3,5)}</b>.`),
+ // Wynik jako pierwiastek z liczby naturalnej
+ q('ds7-12a',asRoot(`${C(375)} − ${C(24)}`), [C(351),C(81),C(27),C(9)],1,`${C(375)} − ${C(24)} = 5${C(3)} − 2${C(3)} = 3${C(3)} = ${C('27 · 3')} = <b>${C(81)}</b>.`),
+ q('ds7-12b',asRoot(`${C(625)} − ${C(40)}`), [C(585),C(15),C(45),C(135)],3,`5${C(5)} − 2${C(5)} = 3${C(5)} = ${C('27 · 5')} = <b>${C(135)}</b>.`),
+ q('ds7-12c',asRoot(`${C(16)} + ${C(54)}`), [C(250),C(70),C(50),C(10)],0,`2${C(2)} + 3${C(2)} = 5${C(2)} = ${C('125 · 2')} = <b>${C(250)}</b>.`),
+ q('ds7-12d',asRoot(`${C(128)} − ${C(16)}`), [C(112),C(4),C(16),C(8)],2,`4${C(2)} − 2${C(2)} = 2${C(2)} = ${C('8 · 2')} = <b>${C(16)}</b>.`),
+ // Przybliżenia
+ q('ds7-13a',APPROX5(kc(2,5)), ['3,42','3,4','10','1,71'],0,`2 · 1,71 = <b>3,42</b>.`),
+ q('ds7-13b',APPROX5(C(40)), ['6,84','2,42','3,42','13,68'],2,`${C(40)} = ${C('8 · 5')} = 2${C(5)} ≈ 2 · 1,71 = <b>3,42</b>.`),
+ q('ds7-13c',APPROX5(C(135)), ['46,17','15,39','8,55','5,13'],3,`${C(135)} = ${C('27 · 5')} = 3${C(5)} ≈ 3 · 1,71 = <b>5,13</b>.`),
+ q('ds7-13d',APPROX5(C('5 000 000')), ['1710','171','17,1','1,71'],1,`5 000 000 = 1 000 000 · 5, a ${C('1 000 000')} = 100. Więc ${C('5 000 000')} = 100${C(5)} ≈ <b>171</b>.`),
+ // Prostopadłościan i sześcian
+ q('ds7-14a',box3(`${C(4)} cm`,`${C(6)} cm`,`${C(9)} cm`), [`${C(19)} cm`,`${C(6)} cm`,'216 cm','6 cm'],1,`Objętość: ${C('4 · 6 · 9')} = ${C(216)} = 6 cm³. Sześcian o objętości 6 cm³ ma krawędź <b>${C(6)} cm</b>.`),
+ q('ds7-14b',box3(`${C(2)} cm`,`${C(4)} cm`,'2 cm'), ['2 cm',`${C(2)} cm`,`${C(4)} cm`,'4 cm'],2,`Objętość: ${C(2)} · ${C(4)} · 2 = ${C(8)} · 2 = 4 cm³. Krawędź: <b>${C(4)} cm</b>.`),
+ q('ds7-14c',box3(`${C(5)} cm`,`${C(25)} cm`,'8 cm'), [`${C(40)} cm`,'40 cm','2 cm',`${C(33)} cm`],0,`Objętość: ${C(125)} · 8 = 5 · 8 = 40 cm³. Krawędź: <b>${C(40)} cm</b> (= 2${C(5)} cm).`),
+ q('ds7-14d',box3(`${C(3)} cm`,`${C(9)} cm`,'8 cm'), ['24 cm','6 cm',`${C(20)} cm`,`${C(24)} cm`],3,`Objętość: ${C(27)} · 8 = 3 · 8 = 24 cm³. Krawędź: <b>${C(24)} cm</b> (= 2${C(3)} cm).`),
+];
+
+// Klasa 7, dział „Pierwiastki”: działania na potęgach i pierwiastkach (temat III.6). Zadania od najłatwiejszych do najtrudniejszych (ordered).
+const RATIONALIZE = (e) => `Usuń niewymierność z mianownika: <b>${e}</b>`;
+const toAB = (e) => `Zapisz w postaci <i>a</i>${R('<i>b</i>')}: <b>${e}</b>`;
+const APPROX2 = (e) => `Usuń niewymierność z mianownika i oblicz przybliżoną wartość, wiedząc, że ${R(2)} ≈ 1,41 (wynik zaokrąglij do części dziesiętnych): <b>${e}</b>`;
+const POWRULES = [`<i>a</i><sup><i>n</i></sup> · <i>a</i><sup><i>m</i></sup> = <i>a</i><sup><i>n</i> + <i>m</i></sup>`, `<i>a</i><sup><i>n</i></sup> : <i>a</i><sup><i>m</i></sup> = <i>a</i><sup><i>n</i> − <i>m</i></sup>`, `(<i>a</i><sup><i>n</i></sup>)<sup><i>m</i></sup> = <i>a</i><sup><i>n</i> · <i>m</i></sup>`, 'żaden z tych wzorów'];
+const whichRule = (e) => `Z którego wzoru można skorzystać, aby uprościć wyrażenie <b>${e}</b>?`;
+const PFS = ['I: P, II: P', 'I: P, II: F', 'I: F, II: P', 'I: F, II: F'];
+const tf2 = (a, b) => `Czy podane równości są prawdziwe?<div class="task-statements">I. ${a}<br>II. ${b}</div>Wybierz ocenę zdań (P — prawda, F — fałsz).`;
+const equalTo = (e) => `Która z liczb jest równa liczbie <b>${e}</b>?`;
+const cubeOf = (x, y, z) => `Prostopadłościan o wymiarach <b>${x} × ${y} × ${z}</b> ma taką samą objętość jak sześcian. Jaką długość ma krawędź sześcianu?`;
+const ABS = `${R('<i>a</i>²')} to wartość bezwzględna liczby <i>a</i> — wynik nigdy nie jest ujemny.`;
+
+export const powerRootQuestions7 = [
+ // √(a²) = |a|
+ q('pp7-1a',calc(R(p('(−17)',2))), ['−17','17','289',NONE],1,`(−17)² = 289, a ${R(289)} = <b>17</b>. ${ABS}`),
+ q('pp7-1b',calc(R(p('(−10)',2))), ['−10','100',NONE,'10'],3,`(−10)² = 100, a ${R(100)} = <b>10</b>. ${ABS}`),
+ q('pp7-1c',calc(R(p('(−1,5)',2))), ['1,5','−1,5','2,25',NONE],0,`(−1,5)² = 2,25, a ${R('2,25')} = <b>1,5</b>.`),
+ q('pp7-1d',calc(R(p(23,2))), ['529','−23','23','46'],2,`${R(p(23,2))} = <b>23</b> — pierwiastek kwadratowy i kwadrat liczby dodatniej znoszą się.`),
+ // Kwadraty i sześciany pierwiastków
+ q('pp7-2a',calc(`${p(`(${R(28)})`,2)} − ${p(`(${R(16)})`,2)}`), [R(12),'12','2','144'],1,`(${R('<i>a</i>')})² = <i>a</i>, więc 28 − 16 = <b>12</b>.`),
+ q('pp7-2b',calc(`${C(p(27,3))} + ${C(p(3,3))}`), ['6','27','3','30'],3,`${C('<i>a</i>³')} = <i>a</i>, więc 27 + 3 = <b>30</b>. 6 to ${C(27)} + ${C(27)} — pierwiastek trzeba wziąć z 27³, a nie z 27.`),
+ q('pp7-2c',calc(`${p(`(${C(9)})`,3)} − ${p(`(${C(19)})`,3)}`), ['10','−28','−10',C('−10')],2,`(${C('<i>a</i>')})³ = <i>a</i>, więc 9 − 19 = <b>−10</b>.`),
+ q('pp7-2d',calc(`${p(`(${R(64)})`,3)} − ${C(p(8,2))}`), ['508','56','4','60'],0,`${R(64)} = 8, a 8³ = 512. ${C(p(8,2))} = ${C(64)} = 4. 512 − 4 = <b>508</b>.`),
+ // Potęgi pierwiastków
+ q('pp7-3a',calc(`${p(`(${R(3)})`,4)} − ${C(27)}`), ['0','6','78','9'],1,`(${R(3)})⁴ = (${R(3)})² · (${R(3)})² = 3 · 3 = 9, a ${C(27)} = 3. 9 − 3 = <b>6</b>.`),
+ q('pp7-3b',calc(p(`(${C(2)})`,6)), ['4','8','12','64'],0,`(${C(2)})⁶ = (${C(2)})³ · (${C(2)})³ = 2 · 2 = <b>4</b>.`),
+ q('pp7-3c',calc(p(`(${R(2)})`,6)), ['12','64','8','4'],2,`(${R(2)})⁶ = (${R(2)})² · (${R(2)})² · (${R(2)})² = 2 · 2 · 2 = <b>8</b>.`),
+ q('pp7-3d',calc(`${p(`(${C(5)})`,3)} · ${p(`(${R(5)})`,2)}`), ['10','125','5','25'],3,`(${C(5)})³ = 5 i (${R(5)})² = 5, więc 5 · 5 = <b>25</b>.`),
+ // Usuwanie niewymierności — proste
+ q('pp7-4a',RATIONALIZE(f(3,R(3))), [R(3),k(3,3),f(R(3),3),'1'],0,`Rozszerzamy ułamek przez ${R(3)}: ${f(`3${R(3)}`,`${R(3)} · ${R(3)}`)} = ${f(`3${R(3)}`,3)} = <b>${R(3)}</b>.`),
+ q('pp7-4b',RATIONALIZE(f(4,R(2))), [k(4,2),f(R(2),2),k(2,2),'2'],2,`${f(`4${R(2)}`,`${R(2)} · ${R(2)}`)} = ${f(`4${R(2)}`,2)} = <b>${k(2,2)}</b>.`),
+ q('pp7-4c',RATIONALIZE(f(10,R(5))), [k(10,5),k(5,5),R(2),k(2,5)],3,`${f(`10${R(5)}`,5)} = <b>${k(2,5)}</b>.`),
+ q('pp7-4d',RATIONALIZE(f(1,R(7))), [R(7),f(R(7),7),f(1,7),k(7,7)],1,`${f(`1 · ${R(7)}`,`${R(7)} · ${R(7)}`)} = <b>${f(R(7),7)}</b>.`),
+ // Który wzór?
+ q('pp7-5a',rule(`${p(12,4)} · ${p(12,3)}`), POWRULES,0,`Mnożymy potęgi o tej samej podstawie, więc dodajemy wykładniki: <b>${POWRULES[0]}</b>.`),
+ q('pp7-5b',rule(p(`(${p(2,8)})`,5)), POWRULES,2,`To potęga potęgi — mnożymy wykładniki: <b>${POWRULES[2]}</b>.`),
+ q('pp7-5c',rule(f(p(8,25),p(8,23))), POWRULES,1,`Dzielimy potęgi o tej samej podstawie, więc odejmujemy wykładniki: <b>${POWRULES[1]}</b>.`),
+ q('pp7-5d',rule(`${p(2,5)} + ${p(2,3)}`), POWRULES,3,`Dla sumy potęg nie ma takiego wzoru: ${p(2,5)} + ${p(2,3)} = 40, a ${p(2,8)} = 256. Odpowiedź: <b>żaden z tych wzorów</b>.`),
+ // Prawda czy fałsz?
+ q('pp7-6a',tf2(`${p(`(${R(7)})`,2)} = 7`,`${C(27)} = 9`), PFS,1,`I: (${R(7)})² = 7 — <b>P</b>. II: ${C(27)} = 3, bo 3³ = 27 — <b>F</b>.`),
+ q('pp7-6b',tf2(`2${R(7)} = ${R(14)}`,`${p(`(${C(9)})`,3)} = 9`), PFS,2,`I: 2${R(7)} = ${R('4 · 7')} = ${R(28)} — <b>F</b>. II: (${C(9)})³ = 9 — <b>P</b>.`),
+ q('pp7-6c',tf2(`${C(p(8,3))} = 8`,`${R('4 · 25')} = 10`), PFS,0,`I: ${C('<i>a</i>³')} = <i>a</i> — <b>P</b>. II: ${R(100)} = 10 — <b>P</b>.`),
+ q('pp7-6d',tf2(`${R('3 + 6')} = ${R(3)} + ${R(6)}`,`${C('−8')} · ${C('−8')} = −4`), PFS,3,`I: ${R(9)} = 3, a ${R(3)} + ${R(6)} ≈ 4,18 — <b>F</b>. II: (−2) · (−2) = 4 — <b>F</b>.`),
+ // Postać a√b
+ q('pp7-7a',toAB(`8${R(3)} + ${R(27)}`), [k(8,30),k(11,3),k(9,3),k(17,3)],1,`${R(27)} = ${R('9 · 3')} = 3${R(3)}, więc 8${R(3)} + 3${R(3)} = <b>${k(11,3)}</b>.`),
+ q('pp7-7b',toAB(`7${R(5)} − ${R(125)}`), [k(2,5),k(6,5),k(7,'−120'),k(12,5)],0,`${R(125)} = ${R('25 · 5')} = 5${R(5)}, więc 7${R(5)} − 5${R(5)} = <b>${k(2,5)}</b>.`),
+ q('pp7-7c',toAB(`${R(48)} + ${R(12)}`), [R(60),k(2,3),k(6,3),k(8,3)],2,`${R(48)} = 4${R(3)} i ${R(12)} = 2${R(3)}, więc wynik to <b>${k(6,3)}</b>.`),
+ q('pp7-7d',toAB(`${R(75)} − ${R(300)}`), [k(5,3),k('−15',3),k(15,3),k('−5',3)],3,`${R(75)} = 5${R(3)} i ${R(300)} = 10${R(3)}, więc 5${R(3)} − 10${R(3)} = <b>${k('−5',3)}</b>.`),
+ // Potęgowanie iloczynu z pierwiastkiem
+ q('pp7-8a',calc(p(`(2${R(3)})`,3)), [k(6,3),k(8,3),k(24,3),'72'],2,`(2${R(3)})³ = 2³ · (${R(3)})³ = 8 · 3${R(3)} = <b>${k(24,3)}</b>. (${R(3)})³ = ${R(3)} · ${R(3)} · ${R(3)} = 3${R(3)}.`),
+ q('pp7-8b',calc(p(`(3${R(2)})`,3)), [k(27,2),k(9,2),'54',k(54,2)],3,`(3${R(2)})³ = 27 · (${R(2)})³ = 27 · 2${R(2)} = <b>${k(54,2)}</b>.`),
+ q('pp7-8c',calc(p(`(${R(5)})`,3)), ['15',k(5,5),'125',k(3,5)],1,`(${R(5)})³ = ${R(5)} · ${R(5)} · ${R(5)} = 5${R(5)} = <b>${k(5,5)}</b>.`),
+ q('pp7-8d',calc(p(`(${f(1,2)}${R(6)})`,3)), [`${f(3,4)}${R(6)}`,`${f(1,8)}${R(6)}`,`${f(3,2)}${R(6)}`,`${f(27,8)}`],0,`(${f(1,2)})³ = ${f(1,8)} i (${R(6)})³ = 6${R(6)}. ${f(1,8)} · 6${R(6)} = <b>${f(3,4)}${R(6)}</b>.`),
+ // Usuwanie niewymierności — trudniejsze
+ q('pp7-9a',RATIONALIZE(f(2,R(5))), [k(2,5),f(R(5),5),f(R(2),5),f(k(2,5),5)],3,`${f(`2${R(5)}`,`${R(5)} · ${R(5)}`)} = <b>${f(k(2,5),5)}</b>.`),
+ q('pp7-9b',RATIONALIZE(f(3,k(2,2))), [f(k(3,2),4),f(k(3,2),2),f(3,4),k(3,2)],0,`Rozszerzamy przez ${R(2)}: ${f(`3${R(2)}`,`2 · ${R(2)} · ${R(2)}`)} = <b>${f(k(3,2),4)}</b>.`),
+ q('pp7-9c',RATIONALIZE(f(4,k(3,2))), [f(R(2),3),f(k(2,2),3),f(k(4,2),3),k(2,2)],1,`${f(`4${R(2)}`,`3 · 2`)} = ${f(`4${R(2)}`,6)} = <b>${f(k(2,2),3)}</b>.`),
+ q('pp7-9d',RATIONALIZE(f(k(5,2),R(10))), [k(5,2),R(2),R(5),f(R(5),5)],2,`Najprościej: ${f(R(2),R(10))} = ${f(1,R(5))}, więc ${f(5,R(5))} = ${f(`5${R(5)}`,5)} = <b>${R(5)}</b>.`),
+ // Która liczba jest równa?
+ q('pp7-10a',equalTo(f(2,R(8))), [f(R(2),4),f(R(2),2),R(2),'4'],1,`${R(8)} = 2${R(2)}, więc ${f(2,k(2,2))} = ${f(1,R(2))} = <b>${f(R(2),2)}</b>.`),
+ q('pp7-10b',equalTo(f(3,R(12))), [f(R(3),2),R(3),f(R(3),4),f(1,2)],0,`${R(12)} = 2${R(3)}, więc ${f(3,k(2,3))} = ${f(`3${R(3)}`,6)} = <b>${f(R(3),2)}</b>.`),
+ q('pp7-10c',equalTo(f(6,R(18))), [k(3,2),'2',f(R(2),3),R(2)],3,`${R(18)} = 3${R(2)}, więc ${f(6,k(3,2))} = ${f(2,R(2))} = ${f(`2${R(2)}`,2)} = <b>${R(2)}</b>.`),
+ q('pp7-10d',equalTo(f(R(8),2)), ['2',k(2,2),R(2),'4'],2,`${R(8)} = 2${R(2)}, więc ${f(k(2,2),2)} = <b>${R(2)}</b>.`),
+ // Postać a√b — trzy pierwiastki
+ q('pp7-11a',toAB(`${R(72)} + ${R(50)} − ${R(32)}`), [R(90),k(3,2),k(7,2),k(15,2)],2,`${R(72)} = 6${R(2)}, ${R(50)} = 5${R(2)}, ${R(32)} = 4${R(2)}. 6 + 5 − 4 = 7, więc <b>${k(7,2)}</b>.`),
+ q('pp7-11b',toAB(`${R(20)} + ${R(45)} − ${R(500)}`), [k(5,5),k('−5',5),k(15,5),k('−25',5)],1,`${R(20)} = 2${R(5)}, ${R(45)} = 3${R(5)}, ${R(500)} = 10${R(5)}. 2 + 3 − 10 = −5, więc <b>${k('−5',5)}</b>.`),
+ q('pp7-11c',toAB(`${R(18)} + ${R(8)} − ${R(2)}`), [k(4,2),R(24),k(6,2),k(5,2)],0,`${R(18)} = 3${R(2)} i ${R(8)} = 2${R(2)}. 3 + 2 − 1 = 4, więc <b>${k(4,2)}</b>.`),
+ q('pp7-11d',toAB(`${R(27)} − ${R(12)} + ${R(3)}`), [R(18),k(6,3),k(4,3),k(2,3)],3,`${R(27)} = 3${R(3)} i ${R(12)} = 2${R(3)}. 3 − 2 + 1 = 2, więc <b>${k(2,3)}</b>.`),
+ // Przybliżenia
+ q('pp7-12a',APPROX2(f(8,R(2))), ['11,3','5,6','2,8','4,0'],1,`${f(`8${R(2)}`,2)} = 4${R(2)} ≈ 4 · 1,41 = 5,64 ≈ <b>5,6</b>.`),
+ q('pp7-12b',APPROX2(f(6,R(8))), ['4,2','1,4','2,1','3,0'],2,`${R(8)} = 2${R(2)}, więc ${f(6,k(2,2))} = ${f(3,R(2))} = ${f(k(3,2),2)} ≈ ${f('4,23',2)} ≈ <b>2,1</b>.`),
+ q('pp7-12c',APPROX2(f(10,R(2))), ['7,1','14,1','3,5','5,0'],0,`${f(`10${R(2)}`,2)} = 5${R(2)} ≈ 5 · 1,41 = 7,05 ≈ <b>7,1</b>.`),
+ q('pp7-12d',APPROX2(f(4,R(2))), ['5,6','1,4','2,0','2,8'],3,`${f(`4${R(2)}`,2)} = 2${R(2)} ≈ 2 · 1,41 = 2,82 ≈ <b>2,8</b>.`),
+ // Prostopadłościan i sześcian
+ q('pp7-13a',cubeOf(`${R(2)} cm`,`${R(8)} cm`,'2 cm'), ['2 cm','8 cm',`${C(2)} cm`,'4 cm'],0,`Objętość: ${R(2)} · ${R(8)} · 2 = ${R(16)} · 2 = 4 · 2 = 8 cm³. Krawędź: ${C(8)} = <b>2 cm</b>.`),
+ q('pp7-13b',cubeOf(`2${R(12)} cm`,`3${R(6)} cm`,`${R(18)} cm`), ['216 cm','36 cm','6 cm','18 cm'],2,`Objętość: 2 · 3 · ${R('12 · 6 · 18')} = 6 · ${R(1296)} = 6 · 36 = 216 cm³. Krawędź: ${C(216)} = <b>6 cm</b>.`),
+ q('pp7-13c',cubeOf(`${R(2)} cm`,`${R(32)} cm`,'8 cm'), ['64 cm','8 cm','16 cm','4 cm'],3,`Objętość: ${R('2 · 32')} · 8 = ${R(64)} · 8 = 8 · 8 = 64 cm³. Krawędź: ${C(64)} = <b>4 cm</b>.`),
+ q('pp7-13d',cubeOf(`${R(5)} cm`,`${R(20)} cm`,'100 cm'), ['1000 cm','10 cm','100 cm',`${C(10)} cm`],1,`Objętość: ${R(100)} · 100 = 10 · 100 = 1000 cm³. Krawędź: ${C(1000)} = <b>10 cm</b>.`),
+];
+
+// Klasa 7, dział „Pierwiastki”: powtórzenie całego działu przed sprawdzianem (III.P). Zadania od najłatwiejszych do najtrudniejszych (ordered).
+const SMALLEST = 'Która z podanych liczb jest <b>najmniejsza</b>?';
+const RATQ = 'Która z podanych liczb jest <b>wymierna</b>?';
+const betweenInt = (x) => `Między którymi dwiema kolejnymi liczbami całkowitymi leży na osi liczbowej liczba <b>${x}</b>?`;
+const asc = (list) => `W którym wierszu liczby <b>${list}</b> są ułożone <b>od najmniejszej do największej</b>?`;
+const pole = (a, b, what) => `Prostokąt ma boki długości <b>${a}</b> i <b>${b}</b>. Ile wynosi ${what} tego prostokąta?`;
+const halves = (P) => `Prostokąt o polu <b>${P}</b> można rozciąć na dwa jednakowe kwadraty. Ile wynosi obwód tego prostokąta?`;
+const APPROX14 = (e) => `Wiedząc, że ${R(2)} ≈ 1,4, oblicz przybliżoną wartość liczby <b>${e}</b>.`;
+
+export const rootReviewQuestions7 = [
+ // Obliczanie pierwiastków
+ q('rp7-1a',calc(R('0,16')), ['0,04','0,4','0,08','4'],1,`0,4 · 0,4 = 0,16, więc ${R('0,16')} = <b>0,4</b>.`),
+ q('rp7-1b',calc(R(m(1,11,25))), [m(1,11,5),f(6,25),m(1,1,5),f(36,5)],2,`${m(1,11,25)} = ${f(36,25)}, a ${f(R(36),R(25))} = ${f(6,5)} = <b>${m(1,1,5)}</b>.`),
+ q('rp7-1c',calc(`${R(64)} + ${C(64)}`), ['12','16','8',R(128)],0,`${R(64)} = 8 i ${C(64)} = 4, więc 8 + 4 = <b>12</b>.`),
+ q('rp7-1d',calc(C('27 · 64 · 125')), ['216','600','72','60'],3,`${C(27)} · ${C(64)} · ${C(125)} = 3 · 4 · 5 = <b>60</b>.`),
+ // Mnożenie pierwiastków
+ q('rp7-2a',calc(`${R(3)} · ${R(27)}`), [R(30),'81','27','9'],3,`${R('3 · 27')} = ${R(81)} = <b>9</b>.`),
+ q('rp7-2b',calc(`${C('0,6')} · ${C('0,36')}`), ['0,6','0,216','0,06','6'],0,`${C('0,216')} = <b>0,6</b>, bo 0,6³ = 0,216.`),
+ q('rp7-2c',calc(`${R('0,4')} · ${R(10)}`), ['4','0,2','2',R('10,4')],2,`${R('0,4 · 10')} = ${R(4)} = <b>2</b>.`),
+ q('rp7-2d',calc(`${R(f(4,5))} · ${R('0,6')} · ${R(12)}`), ['5,76','2,4','24','0,24'],1,`${R(`${f(4,5)} · 0,6 · 12`)} = ${R('0,8 · 7,2')} = ${R('5,76')} = <b>2,4</b>.`),
+ // Dzielenie pierwiastków
+ q('rp7-3a',calc(f(R(28),R(63))), [f(4,9),f(1,3),f(2,3),f(7,9)],2,`${R(f(28,63))} = ${R(f(4,9))} = <b>${f(2,3)}</b> (skracamy przez 7).`),
+ q('rp7-3b',calc(f(C(135),C(5))), ['27','3','9',C(130)],1,`${C('135 : 5')} = ${C(27)} = <b>3</b>.`),
+ q('rp7-3c',calc(f(C(81),C(192))), [f(27,64),f(9,16),f(4,3),f(3,4)],3,`${C(f(81,192))} = ${C(f(27,64))} = <b>${f(3,4)}</b> (skracamy przez 3).`),
+ q('rp7-3d',calc(`${R(75)} : ${R(3)}`), ['5','25',R(72),'15'],0,`${R('75 : 3')} = ${R(25)} = <b>5</b>.`),
+ // Wyłączanie czynnika przed pierwiastek
+ q('rp7-4a',out(108), [k(6,3),k(3,6),k(9,3),k(4,7)],0,`108 = 36 · 3: ${R(108)} = <b>${k(6,3)}</b>.`),
+ q('rp7-4b',out(45), [k(5,3),k(9,5),k(15,3),k(3,5)],3,`45 = 9 · 5: ${R(45)} = <b>${k(3,5)}</b>.`),
+ q('rp7-4c',out3(48), [kc(4,3),kc(2,6),kc(3,6),kc(16,3)],1,`48 = 8 · 6, a 8 to sześcian: ${C(48)} = <b>${kc(2,6)}</b>. Przy pierwiastku sześciennym szukamy sześcianów (8, 27, 64…), a nie kwadratów.`),
+ q('rp7-4d',out3(128), [kc(2,4),kc(8,2),kc(4,2),kc(64,2)],2,`128 = 64 · 2: ${C(128)} = <b>${kc(4,2)}</b>.`),
+ // Pierwiastki na osi liczbowej
+ q('rp7-5a',betweenInt(`−${R(15)}`), ['3 i 4','−5 i −4','−3 i −2','−4 i −3'],3,`3² = 9 &lt; 15 &lt; 16 = 4², więc ${R(15)} leży między 3 a 4, a −${R(15)} między <b>−4 i −3</b>.`),
+ q('rp7-5b',betweenInt(R(162)), ['80 i 81','12 i 13','13 i 14','11 i 12'],1,`12² = 144 &lt; 162 &lt; 169 = 13², więc ${R(162)} leży między <b>12 i 13</b>.`),
+ q('rp7-5c',betweenInt(C('−75')), ['−5 i −4','−4 i −3','4 i 5','−9 i −8'],0,`(−4)³ = −64 i (−5)³ = −125, a −125 &lt; −75 &lt; −64, więc ${C('−75')} leży między <b>−5 i −4</b>.`),
+ q('rp7-5d',betweenInt(C(245)), ['15 i 16','5 i 6','6 i 7','7 i 8'],2,`6³ = 216 &lt; 245 &lt; 343 = 7³, więc ${C(245)} leży między <b>6 i 7</b>.`),
+ // Sprytne obliczenia
+ q('rp7-6a',calc(R(p(131,2))), ['17161','262','131',R(131)],2,`${R(p(131,2))} = <b>131</b> — pierwiastek kwadratowy znosi kwadrat liczby dodatniej.`),
+ q('rp7-6b',calc(R('19 · 2 · 19 · 2')), ['38','76','1444',R(38)],0,`19 · 2 · 19 · 2 = 38 · 38 = 38², więc pierwiastek to <b>38</b>.`),
+ q('rp7-6c',calc(`${R(3)} · ${R(6)} · ${R(2)}`), ['36',R(11),k(3,2),'6'],3,`${R('3 · 6 · 2')} = ${R(36)} = <b>6</b>.`),
+ q('rp7-6d',calc(R('0,09 · 400')), ['36','6','0,6','60'],1,`${R('0,09')} · ${R(400)} = 0,3 · 20 = <b>6</b>.`),
+ // Włączanie liczby pod pierwiastek
+ q('rp7-7a',into(k(2,3)), [R(6),R(12),R(18),R(36)],1,`2 = ${R(4)}, więc 2${R(3)} = ${R('4 · 3')} = <b>${R(12)}</b>.`),
+ q('rp7-7b',into(k(5,2)), [R(10),R(25),R(27),R(50)],3,`5 = ${R(25)}, więc 5${R(2)} = ${R('25 · 2')} = <b>${R(50)}</b>.`),
+ q('rp7-7c',into3(kc(3,3)), [C(9),C(27),C(81),C(243)],2,`Pod pierwiastek sześcienny liczba wchodzi jako swój sześcian: 3 = ${C(27)}, więc 3${C(3)} = ${C('27 · 3')} = <b>${C(81)}</b>.`),
+ q('rp7-7d',into3(kc(10,3)), [C(3000),C(300),C(30),C(1000)],0,`10 = ${C(1000)}, więc 10${C(3)} = <b>${C(3000)}</b>. ${C(300)} to błąd: 10 podniesione do kwadratu, a nie do sześcianu.`),
+ // Usuwanie niewymierności z mianownika
+ q('rp7-8a',RATIONALIZE(f(6,R(2))), [k(3,2),k(6,2),f(R(2),3),'3'],0,`${f(`6${R(2)}`,2)} = <b>${k(3,2)}</b>.`),
+ q('rp7-8b',RATIONALIZE(f(3,k(2,3))), [k(3,3),f(R(3),3),f(R(3),2),k(2,3)],2,`Rozszerzamy przez ${R(3)}: ${f(`3${R(3)}`,`2 · 3`)} = <b>${f(R(3),2)}</b>.`),
+ q('rp7-8c',RATIONALIZE(f(6,k(5,3))), [f(k(6,3),5),f(k(2,3),5),f(k(3,2),5),f(6,15)],1,`${f(`6${R(3)}`,`5 · 3`)} = ${f(`6${R(3)}`,15)} = <b>${f(k(2,3),5)}</b>.`),
+ q('rp7-8d',RATIONALIZE(f(R(6),R(3))), [R(3),'2',f(R(6),3),R(2)],3,`${f(R(6),R(3))} = ${R('6 : 3')} = <b>${R(2)}</b>. Tu wystarczy podzielić pierwiastki.`),
+ // Pole i obwód prostokąta
+ q('rp7-9a',pole(`${R(3)} cm`,`${R(27)} cm`,'pole'), [`${R(30)} cm²`,'81 cm²',`${k(4,3)} cm²`,'9 cm²'],3,`${R(3)} · ${R(27)} = ${R(81)} = <b>9 cm²</b>.`),
+ q('rp7-9b',pole(`2${R(6)} cm`,`6${R(2)} cm`,'pole'), [`${k(8,6)} cm²`,'144 cm²',`${k(24,3)} cm²`,`${k(12,3)} cm²`],2,`2 · 6 · ${R(12)} = 12 · 2${R(3)} = <b>${k(24,3)} cm²</b>.`),
+ q('rp7-9c',pole(`3${R(15)} cm`,`2${R(10)} cm`,'pole'), [`${k(30,6)} cm²`,'30 cm²',`${k(5,6)} cm²`,`${k(6,6)} cm²`],0,`3 · 2 · ${R(150)} = 6 · 5${R(6)} = <b>${k(30,6)} cm²</b>.`),
+ q('rp7-9d',pole(`3${R(2)} cm`,`${R(2)} cm`,'obwód'), [`${k(4,2)} cm`,`${k(8,2)} cm`,'6 cm','16 cm'],1,`2 · (3${R(2)} + ${R(2)}) = 2 · 4${R(2)} = <b>${k(8,2)} cm</b>. 6 cm² to pole.`),
+ // Liczby wymierne i niewymierne
+ q('rp7-10a',IRR, [R('1,44'),R(f(16,81)),C(12),C('−27')],2,`${R('1,44')} = 1,2, ${R(f(16,81))} = ${f(4,9)}, ${C('−27')} = −3. 12 nie jest sześcianem żadnej liczby wymiernej, więc <b>${C(12)}</b> jest niewymierna.`),
+ q('rp7-10b',IRR, [C('−1000'),R(f(49,8)),R('0,25'),C('0,008')],1,`${C('−1000')} = −10, ${R('0,25')} = 0,5, ${C('0,008')} = 0,2. Mianownik 8 nie jest kwadratem, więc <b>${R(f(49,8))}</b> jest niewymierna.`),
+ q('rp7-10c',RATQ, [R(8),C(16),R('0,9'),C(f(27,64))],3,`${C(f(27,64))} = ${f(3,4)} — <b>wymierna</b>. 8 i 0,9 nie są kwadratami, a 16 nie jest sześcianem liczby wymiernej.`),
+ q('rp7-10d',IRR, [C(81),R(121),C('−8'),R('6,25')],0,`${R(121)} = 11, ${C('−8')} = −2, ${R('6,25')} = 2,5. 81 nie jest sześcianem, więc <b>${C(81)}</b> jest niewymierna.`),
+ // Porównywanie
+ q('rp7-11a',BIGGEST, [R(74),k(5,3),k(6,2),'8,6'],1,`Włączamy pod pierwiastek: 5${R(3)} = ${R(75)}, 6${R(2)} = ${R(72)}, 8,6 = ${R('73,96')}. Największa jest <b>${k(5,3)}</b>.`),
+ q('rp7-11b',SMALLEST, [k(5,2),k(2,13),k(3,6),'7,2'],0,`5${R(2)} = ${R(50)}, 2${R(13)} = ${R(52)}, 3${R(6)} = ${R(54)}, 7,2 = ${R('51,84')}. Najmniejsza jest <b>${k(5,2)}</b>.`),
+ q('rp7-11c',BIGGEST, [k(2,7),k(3,3),R(30),'5,4'],2,`2${R(7)} = ${R(28)}, 3${R(3)} = ${R(27)}, 5,4 = ${R('29,16')}. Największa jest <b>${R(30)}</b>.`),
+ q('rp7-11d',SMALLEST, [k(9,2),k(8,3),k(6,5),k(4,10)],3,`9${R(2)} = ${R(162)}, 8${R(3)} = ${R(192)}, 6${R(5)} = ${R(180)}, 4${R(10)} = ${R(160)}. Najmniejsza jest <b>${k(4,10)}</b>.`),
+ // Upraszczanie
+ q('rp7-12a',simp(`${R(50)} + ${R(18)}`), [k(8,2),R(68),k(4,2),k(15,2)],0,`${R(50)} = 5${R(2)} i ${R(18)} = 3${R(2)}, więc wynik to <b>${k(8,2)}</b>.`),
+ q('rp7-12b',simp(f(k(2,2),R(8))), [R(2),'2',f(1,2),'1'],3,`${R(8)} = 2${R(2)}, więc ${f(k(2,2),k(2,2))} = <b>1</b>.`),
+ q('rp7-12c',simp(f(k(3,6),R(3))), [R(2),k(3,2),k(3,3),'3'],1,`${f(R(6),R(3))} = ${R(2)}, więc wynik to <b>${k(3,2)}</b>.`),
+ q('rp7-12d',simp(`${R(20)} + ${R(45)} − ${R(500)}`), [k(5,5),k(15,5),`−${k(5,5)}`,`−${R(435)}`],2,`2${R(5)} + 3${R(5)} − 10${R(5)} = <b>−${k(5,5)}</b>.`),
+ // Przybliżenia
+ q('rp7-13a',APPROX14(R(18)), ['4,2','5,4','4,5','9'],0,`${R(18)} = 3${R(2)} ≈ 3 · 1,4 = <b>4,2</b>.`),
+ q('rp7-13b',APPROX14(R(50)), ['3,5','7','12,6','25'],1,`${R(50)} = 5${R(2)} ≈ 5 · 1,4 = <b>7</b>.`),
+ q('rp7-13c',APPROX14(`${R(8)} + ${R(200)}`), ['14,4','29,4','16,8','15,4'],2,`${R(8)} = 2${R(2)} i ${R(200)} = 10${R(2)}, razem 12${R(2)} ≈ 12 · 1,4 = <b>16,8</b>.`),
+ q('rp7-13d',APPROX14(R(32)), ['2,8','11,2','16','5,6'],3,`${R(32)} = 4${R(2)} ≈ 4 · 1,4 = <b>5,6</b>.`),
+ // Porządkowanie
+ q('rp7-14a',asc(`${R(5)}, ${C(9)}, 2`), [`2, ${R(5)}, ${C(9)}`,`${C(9)}, 2, ${R(5)}`,`${R(5)}, ${C(9)}, 2`,`2, ${C(9)}, ${R(5)}`],3,`2 = ${C(8)} &lt; ${C(9)} ≈ 2,08, a ${R(5)} ≈ 2,24. Kolejność: <b>2, ${C(9)}, ${R(5)}</b>.`),
+ q('rp7-14b',asc(`−3, ${C('−20')}, −${R(10)}`), [`−${R(10)}, −3, ${C('−20')}`,`${C('−20')}, −3, −${R(10)}`,`−3, −${R(10)}, ${C('−20')}`,`−${R(10)}, ${C('−20')}, −3`],0,`−${R(10)} ≈ −3,16 &lt; −3 = −${R(9)}, a ${C('−20')} ≈ −2,71 &gt; −3, bo 20 &lt; 27. Kolejność: <b>−${R(10)}, −3, ${C('−20')}</b>.`),
+ q('rp7-14c',asc(`${R(10)}, 3,2, ${C(30)}`), [`3,2, ${R(10)}, ${C(30)}`,`${C(30)}, ${R(10)}, 3,2`,`${R(10)}, ${C(30)}, 3,2`,`${C(30)}, 3,2, ${R(10)}`],1,`${C(30)} ≈ 3,11 (bo 3,1³ ≈ 29,8), ${R(10)} ≈ 3,16, a 3,2 = ${R('10,24')}. Kolejność: <b>${C(30)}, ${R(10)}, 3,2</b>.`),
+ q('rp7-14d',asc(`2${R(3)}, 3,45, 2${C(5)}`), [`3,45, 2${C(5)}, 2${R(3)}`,`2${R(3)}, 3,45, 2${C(5)}`,`2${C(5)}, 3,45, 2${R(3)}`,`2${C(5)}, 2${R(3)}, 3,45`],2,`2${R(3)} = ${R(12)} ≈ 3,46, a 3,45² = 11,9025 &lt; 12. 2${C(5)} = ${C(40)} ≈ 3,42, bo 3,45³ ≈ 41,06 &gt; 40. Kolejność: <b>2${C(5)}, 3,45, 2${R(3)}</b>.`),
+ // Działania na potęgach i pierwiastkach
+ q('rp7-15a',calc(`${p(`(2${R(7)})`,2)} + ${C(729)}`), ['23','55','37','19'],2,`(2${R(7)})² = 4 · 7 = 28 i ${C(729)} = 9. 28 + 9 = <b>37</b>. 23 to błąd: 2 też trzeba podnieść do kwadratu.`),
+ q('rp7-15b',calc(`${p(`(3${R(2)})`,2)} − ${C('−8')}`), ['16','20','14','40'],1,`(3${R(2)})² = 9 · 2 = 18 i ${C('−8')} = −2. 18 − (−2) = <b>20</b>.`),
+ q('rp7-15c',calc(`${p(`(${C(3)})`,3)} + ${R(p('(−4)',2))}`), ['−1','3','19','7'],3,`(${C(3)})³ = 3 i ${R(p('(−4)',2))} = ${R(16)} = 4. 3 + 4 = <b>7</b>.`),
+ q('rp7-15d',calc(`${R(32)} · ${R(2)} − ${C(p(5,3))}`), ['3','13','11','−117'],0,`${R(64)} = 8 i ${C(p(5,3))} = 5. 8 − 5 = <b>3</b>.`),
+ // Prostokąt z dwóch kwadratów
+ q('rp7-16a',halves('50 cm²'), ['30 cm','20 cm','15 cm','25 cm'],0,`Każdy kwadrat ma pole 25 cm², więc bok ${R(25)} = 5 cm. Prostokąt ma wymiary 5 cm × 10 cm, a obwód 2 · (5 + 10) = <b>30 cm</b>.`),
+ q('rp7-16b',halves('200 dm²'), ['40 dm','60 dm','30 dm','100 dm'],1,`Kwadrat ma pole 100 dm², bok 10 dm. Prostokąt 10 dm × 20 dm ma obwód <b>60 dm</b>.`),
+ q('rp7-16c',halves('32 m²'), ['16 m','12 m','24 m','32 m'],2,`Kwadrat ma pole 16 m², bok 4 m. Prostokąt 4 m × 8 m ma obwód <b>24 m</b>.`),
+ q('rp7-16d',halves('8 m²'), ['8 m','6 m','16 m','12 m'],3,`Kwadrat ma pole 4 m², bok 2 m. Prostokąt 2 m × 4 m ma obwód <b>12 m</b>.`),
+ // Zadania na deser
+ q('rp7-17a',`Dla ilu liczb naturalnych <i>n</i> liczba <b>${R('81 − 3<i>n</i>')}</b> jest liczbą wymierną?`, ['4','28','27','9'],0,`81 − 3<i>n</i> musi być kwadratem liczby naturalnej podzielnym przez 3: 81, 36, 9 lub 0. Wtedy <i>n</i> = 0, 15, 24, 27 — są <b>4</b> takie liczby.`),
+ q('rp7-17b',`Dla ilu liczb naturalnych <i>n</i> istnieje pierwiastek <b>${R('81 − 3<i>n</i>')}</b>?`, ['27','28','81','4'],1,`Liczba pod pierwiastkiem nie może być ujemna: 3<i>n</i> ≤ 81, czyli <i>n</i> ≤ 27. To liczby 0, 1, 2, …, 27 — jest ich <b>28</b> (pamiętaj o zerze).`),
+ q('rp7-17c',`Dla ilu liczb naturalnych <i>n</i> liczba <b>${R('100 − 4<i>n</i>')}</b> jest liczbą wymierną?`, ['10','25','6','26'],2,`100 − 4<i>n</i> musi być kwadratem liczby parzystej: 100, 64, 36, 16, 4 lub 0. Wtedy <i>n</i> = 0, 9, 16, 21, 24, 25 — jest ich <b>6</b>.`),
+ q('rp7-17d',`Dla ilu liczb naturalnych <i>n</i> liczba <b>${R('64 − 5<i>n</i>')}</b> jest liczbą wymierną?`, ['13','8','12','4'],3,`64 − 5<i>n</i> ∈ {64, 59, 54, …, 4} musi być kwadratem: 64, 49, 9 lub 4. Wtedy <i>n</i> = 0, 3, 11, 12 — są <b>4</b> takie liczby.`),
+];
