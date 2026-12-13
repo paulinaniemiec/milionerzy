@@ -169,12 +169,13 @@ main { position: fixed; inset: 56px 0 0 0; }
 .nowrap { white-space: nowrap; }
 .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .78em; line-height: 1.05; margin: 0 .12em; }
 .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 .15em; }
-.sqrt { display: inline-flex; align-items: stretch; white-space: nowrap; margin: 0 .05em; }
-.sqrt::before { content: '√'; align-self: flex-end; line-height: 1.1; }
-.sqrt > span { border-top: 1.5px solid currentColor; padding: .08em .12em 0 .08em; display: inline-flex; align-items: center; }
+.sqrt { display: inline-flex; align-items: stretch; white-space: nowrap; margin: 0 .05em; vertical-align: middle; }
+/* Znak √ rysowany maską SVG: rozciąga się na całą wysokość (także nad ułamkiem), kolor jak tekst. */
+.sqrt::before { content: ''; display: block; width: .55em; flex: none; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0.5 12.5 L2.5 11 L5.5 19.5 L9.6 0.4' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 20' preserveAspectRatio='none'%3E%3Cpath d='M0.5 12.5 L2.5 11 L5.5 19.5 L9.6 0.4' fill='none' stroke='black' stroke-width='1.6' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.sqrt > span { border-top: 1.5px solid currentColor; padding: .1em .12em 0 .12em; display: inline-flex; align-items: center; }
 /* Pierwiastek sześcienny: mała trójka nad haczykiem √, poza układem, żeby nie podnosiła kreski. */
-.sqrt.cbrt { position: relative; padding-left: .2em; }
-.sqrt > .root-index { position: absolute; left: 0; bottom: 1.1em; font-size: .5em; line-height: 1; }
+.sqrt.cbrt { position: relative; padding-left: .22em; }
+.sqrt > .root-index { position: absolute; left: 0; bottom: 42%; font-size: .5em; line-height: 1; }
 sup { font-size: .65em; line-height: 0; }
 
 .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
