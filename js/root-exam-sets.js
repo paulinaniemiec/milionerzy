@@ -8,7 +8,7 @@ const p = (base, exp) => `${base}<sup>${exp}</sup>`;
 const f = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 const m = (whole, a, b) => `${whole}${f(a, b)}`;
 const R = (x) => `<span class="sqrt"><span>${x}</span></span>`;
-const C = (x) => `<span class="sqrt"><sup class="root-index">3</sup><span>${x}</span></span>`;
+const C = (x) => `<span class="sqrt cbrt"><sup class="root-index">3</sup><span>${x}</span></span>`;
 const box = (a, b) => `<span style="display:inline-block;border:1.5px solid currentColor;padding:0 .35em;font-weight:bold">${a} | ${b}</span>`;
 const opts = (...items) => `<div class="task-statements">${items.join('&emsp;&emsp;')}</div>`;
 const CHOOSE = '<b>Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.</b><br>';

@@ -653,7 +653,7 @@ export const rootPropertyQuestions7 = [
 ];
 
 // Klasa 7, dział „Pierwiastki”: pierwiastek trzeciego stopnia (temat III.4). Zadania od najłatwiejszych do najtrudniejszych (ordered).
-const C = (x) => `<span class="sqrt"><sup class="root-index">3</sup><span>${x}</span></span>`;
+const C = (x) => `<span class="sqrt cbrt"><sup class="root-index">3</sup><span>${x}</span></span>`;
 const kc = (c, n) => `${c}${C(n)}`;
 const NONE = 'nie istnieje';
 const CUBE = 'Pierwiastek sześcienny z liczby <i>a</i> to liczba, która podniesiona do sześcianu daje <i>a</i>.';

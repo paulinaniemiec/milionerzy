@@ -1721,7 +1721,7 @@ const ev=html=>{let t=html.replace(/<\/?b>|<\/?i>/g,'');let prev;
  do{prev=t;
   t=t.replace(/(−?)(\d+)<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'$1($2+($3)/($4))')
    .replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'(($1)/($2))')
-   .replace(/<span class="sqrt"><sup class="root-index">3<\/sup><span>([^<]*)<\/span><\/span>/g,'Math.cbrt($1)')
+   .replace(/<span class="sqrt cbrt"><sup class="root-index">3<\/sup><span>([^<]*)<\/span><\/span>/g,'Math.cbrt($1)')
    .replace(/<span class="sqrt"><span>([^<]*)<\/span><\/span>/g,'Math.sqrt($1)')
    .replace(/([\d)])(Math)/g,'$1*$2');
  }while(t!==prev);
@@ -1801,7 +1801,7 @@ const inner=(id,deg)=>+key(id).match(deg===3?/root-index">3<\/sup><span>−?(\d+
 for(const id of ['ds7-8a','ds7-8b','ds7-8c','ds7-8d','ds7-9a','ds7-9b','ds7-9c','ds7-9d','ds7-10a','ds7-10b','ds7-10c','ds7-10d','ds7-11c','ds7-11d','rp7-4c','rp7-4d']){const n=inner(id,3);for(let d=2;d<10;d++)assert(n%(d**3),id);}
 for(const id of ['pp7-7a','pp7-7b','pp7-7c','pp7-7d','pp7-11a','pp7-11b','pp7-11c','pp7-11d','rp7-4a','rp7-4b','rp7-12a','rp7-12d']){const n=inner(id,2);for(let d=2;d<10;d++)assert(n%(d*d),id);}
 // Wynik jako pierwiastek sześcienny z liczby naturalnej; włączanie: jeden pierwiastek bez liczby przed nim.
-for(const l of 'abcd'){assert.match(key(`ds7-12${l}`),/^<span class="sqrt"><sup class="root-index">3<\/sup><span>\d+<\/span><\/span>$/);assert.match(key(`ds7-7${l}`),/^<span class="sqrt">/);}
+for(const l of 'abcd'){assert.match(key(`ds7-12${l}`),/^<span class="sqrt cbrt"><sup class="root-index">3<\/sup><span>\d+<\/span><\/span>$/);assert.match(key(`ds7-7${l}`),/^<span class="sqrt">/);}
 for(const id of ['rp7-7a','rp7-7b','rp7-7c','rp7-7d'])assert.match(key(id),/^<span class="sqrt">/);
 for(const [id,v] of [['rp7-7a',2*r(3)],['rp7-7b',5*r(2)],['rp7-7c',3*c(3)],['rp7-7d',10*c(3)]])assert(close(ev(key(id)),v),id);
 // Usuwanie niewymierności: w mianowniku odpowiedzi nie ma pierwiastka.
